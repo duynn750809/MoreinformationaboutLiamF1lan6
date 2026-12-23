@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liam F1 Vietnam — Nhóm 6 | Mô Phỏng Tua-bin Gió Xoắn Ốc Cho Eco-Homestay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      /* Eco-Tech Modern Palette: Emerald, Clean White, Deep Ocean Blue */
+      --bg-page: #F4F9F7;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EAF3F0;
+      --bg-ocean: #092136;
+      --bg-ocean-2: #0F304D;
+      --ink-main: #0D2335;
+      --ink-muted: #4A6475;
+      --emerald: #059669;
+      --emerald-bright: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --ocean: #0C3B5E;
+      --ocean-soft: rgba(12, 59, 94, 0.08);
+      --cyan: #06B6D4;
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --orange: #EA580C;
+      --red: #DC2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+      --border: rgba(12, 59, 94, 0.12);
+      --shadow-sm: 0 4px 14px rgba(9, 33, 54, 0.05);
+      --shadow-md: 0 14px 36px rgba(9, 33, 54, 0.08);
+      --shadow-lg: 0 22px 50px rgba(9, 33, 54, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html.dark {
+      --bg-page: #061420;
+      --bg-card: #0C2133;
+      --bg-soft: #122C42;
+      --ink-main: #ECF7F3;
+      --ink-muted: #93B2C4;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --ocean: #38BDF8;
+      --ocean-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 197, 224, 0.14);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* SCROLL-DRIVEN WIND & FLOATING LEAVES OVERLAY */
+    #windScrollCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.4s ease;
+    }
+    body.wind-fx-off #windScrollCanvas { opacity: 0; }
+
+    /* TOP WIND PROGRESS BAR */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #10B981, #06B6D4, #0C3B5E);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* SCROLL REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(244, 249, 247, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .site-header { background: rgba(6, 20, 32, 0.88); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #092136 0%, #059669 100%);
+      color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+    .brand-mark svg { animation: spinSlow 14s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-sub { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--emerald); }
+
+    .nav-links {
+      display: none; align-items: center; gap: 18px;
+      font-size: 13px; font-weight: 600; color: var(--ink-muted);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--emerald); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: var(--emerald); transition: width 0.22s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    @media (min-width: 1120px) { .nav-links { display: flex; } }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-card);
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .btn-pill:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .btn-pill.emerald {
+      background: var(--emerald); color: #FFFFFF; border-color: var(--emerald);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.26);
+    }
+    .btn-pill.emerald:hover { background: #047857; border-color: #047857; }
+    .btn-pill.ocean { background: #092136; color: #FFFFFF; border-color: #092136; }
+    .btn-pill.ocean:hover { background: #0F3454; }
+    .btn-pill.soft-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(5,150,105,0.28); }
+
+    .mobile-menu-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card);
+    }
+    @media (min-width: 1120px) { .mobile-menu-btn { display: none; } }
+    .mobile-nav-panel {
+      display: none; padding: 12px 20px 16px;
+      border-top: 1px solid var(--border); background: var(--bg-card);
+    }
+    .mobile-nav-panel.open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mobile-nav-panel a {
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      background: var(--bg-soft); color: var(--ink-main);
+    }
+
+    /* SECTIONS & TYPOGRAPHY */
+    .section { padding: 64px 0; position: relative; }
+    .section-alt { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--emerald-soft); color: var(--emerald);
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800; line-height: 1.18; letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-desc { font-size: 14.5px; color: var(--ink-muted); max-width: 780px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* HERO + IMMEDIATE INTERACTIVE SIMULATOR */
+    .hero-section {
+      padding: 34px 0 56px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.13), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.12), transparent 42%),
+        var(--bg-page);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-top {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 18px; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 4.2vw, 48px);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em; max-width: 820px;
+    }
+    .hero-title span {
+      background: linear-gradient(120deg, #059669, #0C3B5E);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    html.dark .hero-title span {
+      background: linear-gradient(120deg, #34D399, #38BDF8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* MODEL SWITCHER TABS */
+    .model-tabs {
+      display: inline-flex; flex-wrap: wrap; gap: 8px;
+      padding: 6px; border-radius: 16px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .model-tab {
+      padding: 10px 16px; border-radius: 11px; text-align: left;
+      transition: all 0.2s ease; border: 1px solid transparent;
+    }
+    .model-tab:hover { background: var(--bg-soft); }
+    .model-tab.active {
+      background: linear-gradient(135deg, #092136 0%, #0C3B5E 100%);
+      color: #FFFFFF; box-shadow: 0 8px 20px rgba(9, 33, 54, 0.22);
+    }
+    .model-tab.active .tab-sub { color: #6EE7B7; }
+    .tab-title { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .tab-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; font-weight: 500; }
+
+    /* SIMULATOR MAIN SHELL (DARK OCEAN TECH STAGE) */
+    .sim-shell {
+      background: linear-gradient(160deg, #071929 0%, #0A253B 55%, #071A29 100%);
+      color: #EBF5F8;
+      border-radius: 26px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 1060px) {
+      .sim-grid { grid-template-columns: 1.38fr 1fr; }
+    }
+
+    .viewport-3d-wrap {
+      position: relative;
+      width: 100%;
+      height: 455px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #133852 0%, #06131E 100%);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      touch-action: pan-y;
+    }
+    .viewport-3d-wrap.drag-active { touch-action: none; cursor: grab; }
+    .viewport-3d-wrap.drag-active:active { cursor: grabbing; }
+
+    .hud-top-left {
+      position: absolute; top: 12px; left: 12px; z-index: 4;
+      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .hud-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 8px; font-size: 11px;
+      background: rgba(6, 19, 30, 0.82); backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.26); color: #CBEAF7;
+    }
+    .hud-zone-badge {
+      position: absolute; top: 12px; right: 12px; z-index: 4;
+      padding: 6px 12px; border-radius: 10px; font-size: 11.5px; font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .hud-bottom {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 12px;
+      background: rgba(6, 19, 30, 0.82); backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .sim-btn {
+      padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.07); color: #D3E6F0;
+      border: 1px solid rgba(148, 197, 224, 0.22); transition: all 0.16s ease;
+    }
+    .sim-btn:hover { border-color: #34D399; color: #FFFFFF; }
+    .sim-btn.active { background: #10B981; color: #051A14; border-color: #10B981; font-weight: 700; }
+    .sim-btn.warn { background: #F59E0B; color: #1C1302; border-color: #F59E0B; font-weight: 700; }
+    .sim-btn.danger { background: #EF4444; color: #FFFFFF; border-color: #EF4444; font-weight: 700; }
+
+    /* COLOR SWATCHES (4 REQUIRED + CUSTOM) */
+    .swatch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 12px; padding: 11px 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(148, 197, 224, 0.16);
+    }
+    .color-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); color: #DCEEF5;
+      border: 1px solid rgba(148, 197, 224, 0.2); transition: all 0.16s ease;
+    }
+    .color-chip:hover { border-color: #34D399; transform: translateY(-1px); }
+    .color-chip.active {
+      background: rgba(16, 185, 129, 0.2); border-color: #34D399; color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+    }
+    .color-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.6); flex-shrink: 0;
+    }
+
+    /* SLIDERS */
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 7px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #10B981; border: 3px solid #FFFFFF;
+      cursor: pointer; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    /* RIGHT TELEMETRY & APPLIANCE CONVERTER */
+    .sim-panel {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(148, 197, 224, 0.16);
+      border-radius: 16px; padding: 15px;
+    }
+    .spec-pills {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .spec-pill {
+      padding: 9px 11px; border-radius: 11px;
+      background: rgba(6, 19, 30, 0.55); border: 1px solid rgba(148, 197, 224, 0.14);
+    }
+    .spec-pill-lbl { font-size: 10.5px; color: #8FB3C7; font-weight: 600; }
+    .spec-pill-val { font-size: 14.5px; font-weight: 700; color: #FFFFFF; margin-top: 2px; }
+
+    /* APPLIANCE CONVERSION CARDS */
+    .appliance-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .appliance-card {
+      padding: 10px; border-radius: 11px;
+      background: rgba(6, 19, 30, 0.55); border: 1px solid rgba(148, 197, 224, 0.14);
+      display: flex; align-items: center; gap: 9px; transition: all 0.2s ease;
+    }
+    .appliance-card.powered {
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.52);
+    }
+    .appliance-card.forbidden {
+      background: rgba(239, 68, 68, 0.11); border-color: rgba(239, 68, 68, 0.35);
+      grid-column: 1 / -1;
+    }
+    .app-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      background: rgba(255, 255, 255, 0.08); flex-shrink: 0;
+    }
+    .appliance-card.powered .app-icon { background: rgba(16, 185, 129, 0.28); }
+
+    /* 4 SAFETY ZONES BAR */
+    .zone-track-wrap { position: relative; padding-top: 10px; margin: 10px 0 6px; }
+    .zone-track { display: flex; height: 12px; border-radius: 999px; overflow: hidden; }
+    .zone-needle {
+      position: absolute; top: 4px; width: 12px; height: 24px; border-radius: 999px;
+      background: #FFFFFF; border: 3px solid #092136; transform: translateX(-50%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); transition: left 0.1s linear;
+    }
+    .zones-4-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .zone-box {
+      padding: 12px 14px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 197, 224, 0.15);
+      transition: all 0.2s ease;
+    }
+    .zone-box.active {
+      background: rgba(16, 185, 129, 0.15); border-color: #34D399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    }
+    .zone-box.active.z-warn {
+      background: rgba(245, 158, 11, 0.18); border-color: #F59E0B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.24);
+    }
+    .zone-box.active.z-storm {
+      background: rgba(239, 68, 68, 0.2); border-color: #EF4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.28);
+    }
+
+    /* STORM WARNING BANNER */
+    .storm-alert {
+      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(234, 88, 12, 0.22));
+      border: 1px solid rgba(248, 113, 113, 0.65); color: #FEE2E2;
+      align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      animation: pulseBorder 1.8s infinite;
+    }
+    .storm-alert.show { display: flex; }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+
+    /* CUSTOM SIMULATOR DRAWER INSIDE SHELL */
+    .custom-panel {
+      display: none; margin-top: 12px; padding: 14px; border-radius: 14px;
+      background: rgba(6, 182, 212, 0.09); border: 1px dashed rgba(34, 211, 238, 0.45);
+    }
+    .custom-panel.show { display: block; }
+
+    /* COMPARISON TABLE */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg-card); }
+    .cmp-table th, .cmp-table td {
+      padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .cmp-table th {
+      background: var(--bg-soft); font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ocean);
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .badge-tag {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+
+    /* TRANSPARENCY CARDS (ADS VS REALITY) */
+    .truth-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+    @media (min-width: 900px) { .truth-grid { grid-template-columns: 1fr 1fr; } }
+    .truth-card {
+      border-radius: var(--radius-xl); padding: 24px; border: 1px solid var(--border);
+      background: var(--bg-card); position: relative; overflow: hidden;
+    }
+    .truth-card.hype { border-top: 4px solid var(--amber); }
+    .truth-card.reality { border-top: 4px solid var(--emerald); }
+
+    /* STRUCTURAL WARNING BANNER */
+    .struct-warning {
+      margin-top: 22px; padding: 22px 24px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.07), rgba(217, 119, 6, 0.08));
+      border: 1.5px solid rgba(220, 38, 38, 0.35);
+      display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+    }
+    @media (min-width: 860px) { .struct-warning { grid-template-columns: 1.35fr 0.65fr; } }
+
+    /* HYBRID & CHECK-IN GREEN SECTION */
+    .hybrid-hero-card {
+      background: linear-gradient(135deg, #092136 0%, #0D3A4F 52%, #065F46 100%);
+      color: #FFFFFF; border-radius: var(--radius-xl); padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* AUDIO LAB & 2D LOUPE */
+    .sound-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sound-btn {
+      text-align: left; padding: 12px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--bg-soft); transition: all 0.16s ease;
+    }
+    .sound-btn:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .sound-btn.playing {
+      border-color: var(--emerald); background: var(--emerald-soft);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+    }
+
+    .canvas-box {
+      width: 100%; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg-soft);
+    }
+
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-soft); transition: all 0.15s ease;
+    }
+    .seg-btn.active { background: #092136; color: #FFFFFF; border-color: #092136; }
+    html.dark .seg-btn.active { background: var(--emerald); color: #051A14; border-color: var(--emerald); }
+
+    /* DRAWER & FORMS */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 80;
+      background: rgba(6, 20, 32, 0.58); backdrop-filter: blur(4px);
+    }
+    .drawer-backdrop.open { display: block; }
+    .dt-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 94vw); z-index: 85;
+      background: var(--bg-card); border-left: 1px solid var(--border);
+      padding: 24px; overflow-y: auto; transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -14px 0 40px rgba(0, 0, 0, 0.25);
+    }
+    .dt-drawer.open { transform: translateX(0); }
+
+    .select-input, .text-input {
+      width: 100%; padding: 10px 13px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg-soft); font-size: 13px; outline: none;
+    }
+    .select-input:focus, .text-input:focus { border-color: var(--emerald); }
+
+    .star-btn { font-size: 24px; color: #CBD5E1; padding: 2px 3px; transition: transform 0.12s; }
+    .star-btn.lit { color: #F59E0B; }
+    .star-btn:hover { transform: scale(1.16); }
+
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; margin-top: 14px; }
+    .glossary-item { padding: 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg-soft); }
+
+    /* UTILITIES */
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 18px; }
+    .mt-5 { margin-top: 26px; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .muted { color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP SCROLL PROGRESS -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- SCROLL-REACTIVE WIND & LEAVES ANIMATION LAYER -->
+  <canvas id="windScrollCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#simulator-hub" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 12c0-3 2.5-5.5 5.5-5.5S22 8.5 22 11.5c0 4-3.5 7.5-8 7.5-5.5 0-9.5-4.5-9.5-10C4.5 4.5 8 2 12 2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">LIAM F1 VIETNAM</div>
+          <div class="brand-sub">Nhóm 6 &bull; Eco-Tech Wind Lab</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#simulator-hub">Mô phỏng 750D / 1500D</a>
+        <a href="#transparency">Quảng cáo vs. Thực tế</a>
+        <a href="#hybrid-checkin">Hybrid &amp; Check-in Xanh</a>
+        <a href="#aerodynamics-sound">Khí động học &amp; &lt;45 dB</a>
+        <a href="#feedback-glossary">Test &amp; Từ điển</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btnWindFx" class="btn-pill soft-emerald" onclick="toggleWindFx()" title="Bật/tắt hiệu ứng gió & lá khi lướt trang">🍃 Gió &amp; Lá</button>
+        <button class="btn-pill" onclick="openDTDrawer()">🎓 Nhóm 6 DT</button>
+        <button id="btnTheme" class="btn-pill" onclick="toggleTheme()"><span id="themeText">🌙 Tối</span></button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Mở menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="mobile-nav-panel">
+      <a href="#simulator-hub" onclick="toggleMobileMenu()">Mô phỏng 750D / 1500D</a>
+      <a href="#transparency" onclick="toggleMobileMenu()">Quảng cáo vs. Thực tế</a>
+      <a href="#hybrid-checkin" onclick="toggleMobileMenu()">Hybrid &amp; Check-in Xanh</a>
+      <a href="#aerodynamics-sound" onclick="toggleMobileMenu()">Khí động học &amp; &lt;45 dB</a>
+      <a href="#feedback-glossary" onclick="toggleMobileMenu()">Test &amp; Từ điển</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== SECTION 1: HERO + INTERACTIVE SIMULATOR HUB ==================== -->
+    <section id="simulator-hub" class="hero-section">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">Dự án Tư duy Thiết kế — Nhóm 6 &bull; Giải pháp cho Eco-Homestay &amp; Farmstay VN</div>
+            <h1 class="hero-title">Mô phỏng trung thực <span>Liam F1 (AWM)</span> trước khi xuống tiền đầu tư.</h1>
+            <p class="section-desc mt-2">
+              Không nói quá, không che giấu nhược điểm. Tự tay chọn phiên bản <strong>AWM-750D</strong> hay <strong>AWM-1500D</strong>, kéo tốc độ gió từ <strong>0 → 35 m/s</strong>, đổi màu cánh theo phong cách resort và xem chính xác thiết bị homestay nào thực sự chạy được.
+            </p>
+          </div>
+
+          <!-- MODEL SWITCHER TABS -->
+          <div class="model-tabs" role="tablist" aria-label="Chọn phiên bản tua-bin">
+            <button id="tab_750" class="model-tab" onclick="selectModel('AWM750')">
+              <div class="tab-title">AWM-750D <span class="badge-tag tag-emerald">100W</span></div>
+              <div class="tab-sub">Ø750mm &bull; 60kg &bull; ~1.700 USD</div>
+            </button>
+            <button id="tab_1500" class="model-tab active" onclick="selectModel('AWM1500')">
+              <div class="tab-title">AWM-1500D <span class="badge-tag tag-emerald">550W</span></div>
+              <div class="tab-sub">Ø1.500mm &bull; 280kg &bull; ~3.200 USD</div>
+            </button>
+            <button id="tab_custom" class="model-tab" onclick="selectModel('CUSTOM')">
+              <div class="tab-title">⚙️ Tự mô phỏng <span class="badge-tag tag-amber">CFD</span></div>
+              <div class="tab-sub">Tùy chỉnh Ø, Cp, góc cánh</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE 3D SIMULATOR SHELL -->
+        <div class="sim-shell">
+          <div class="sim-grid">
+            <!-- LEFT: 3D VIEWPORT + BLADE COLOR PICKER -->
+            <div>
+              <div class="flex-between" style="margin-bottom: 10px;">
+                <div class="flex-wrap">
+                  <button class="sim-btn active" onclick="flyInsideChannel()">🎯 Soi khe cánh</button>
+                  <button class="sim-btn" onclick="resetCameraOverview()">🔄 Toàn cảnh + Thước 1,7m</button>
+                  <button id="btnTiltPole" class="sim-btn warn" onclick="togglePoleTilt()">⬇️ Thử hạ trụ khớp gập (15p)</button>
+                </div>
+                <div class="flex-wrap">
+                  <button id="btnTouchDrag" class="sim-btn" onclick="toggle3DDragLock()">🔓 Xoay 3D</button>
+                  <button id="btnPause" class="sim-btn" onclick="togglePause()">⏸ Dừng</button>
+                </div>
+              </div>
+
+              <div id="wrap3D" class="viewport-3d-wrap drag-active">
+                <canvas id="canvas3D" style="width: 100%; height: 100%; display: block;"></canvas>
+
+                <div class="hud-top-left mono">
+                  <span class="hud-chip">Mẫu: <strong id="hudModelName" style="color:#34D399;">AWM-1500D (Ø1,5m)</strong></span>
+                  <span class="hud-chip">Gió: <strong id="hudWind">7.0</strong> m/s &bull; <strong id="hudRpm">168</strong> RPM &bull; Phanh: <strong id="hudBrake">0%</strong></span>
+                  <span class="hud-chip">Trạng thái trụ: <strong id="hudPoleState" style="color:#6EE7B7;">Đang dựng đứng</strong></span>
+                </div>
+
+                <div id="hudZoneBadge" class="hud-zone-badge" style="background: rgba(16,185,129,0.22); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.45);">
+                  Vùng 2: Đang phát điện
+                </div>
+
+                <!-- BOTTOM ZOOM & OPACITY -->
+                <div class="hud-bottom">
+                  <div style="flex:1; min-width: 130px;">
+                    <div class="flex-between text-xs" style="font-size: 10.5px; color: #9ED3E8;">
+                      <span>Zoom Camera</span><strong id="valZoomDist" class="mono">3.30 m</strong>
+                    </div>
+                    <input id="sliderZoom" type="range" min="1.2" max="5.4" step="0.05" value="3.3" oninput="onZoomSlider()" />
+                  </div>
+                  <div style="flex:1; min-width: 130px;">
+                    <div class="flex-between text-xs" style="font-size: 10.5px; color: #9ED3E8;">
+                      <span>Trong suốt cánh (Xem luồng khí)</span><strong id="valOpacity" class="mono">100%</strong>
+                    </div>
+                    <input id="sliderOpacity" type="range" min="25" max="100" step="5" value="100" oninput="onOpacitySlider()" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- AESTHETIC BLADE COLOR SELECTOR (4 REQUIRED PRESETS + FREE PICKER) -->
+              <div class="swatch-bar">
+                <span class="text-xs" style="font-weight: 700; color: #9ED3E8; margin-right: 4px;">🎨 Thử phối màu cánh cho Resort:</span>
+                <button class="color-chip color-sync active" data-hex="#F8FAFC" onclick="setBladeColor('#F8FAFC', 'Trắng nguyên bản')">
+                  <span class="color-dot" style="background:#F8FAFC;"></span>Trắng nguyên bản
+                </button>
+                <button class="color-chip color-sync" data-hex="#10B981" onclick="setBladeColor('#10B981', 'Xanh lá sinh thái')">
+                  <span class="color-dot" style="background:#10B981;"></span>Xanh lá sinh thái
+                </button>
+                <button class="color-chip color-sync" data-hex="#E5C590" onclick="setBladeColor('#E5C590', 'Vàng cát biển')">
+                  <span class="color-dot" style="background:#E5C590;"></span>Vàng cát biển
+                </button>
+                <button class="color-chip color-sync" data-hex="#9C6644" onclick="setBladeColor('#9C6644', 'Gỗ mộc')">
+                  <span class="color-dot" style="background:#9C6644;"></span>Gỗ mộc
+                </button>
+                <label class="color-chip" style="cursor:pointer;" title="Chọn màu bất kỳ">
+                  <input id="customBladeColor" type="color" value="#F8FAFC" style="width:18px;height:18px;border:none;background:none;cursor:pointer;" oninput="setBladeColor(this.value, 'Màu tự chọn ' + this.value.toUpperCase())" />
+                  Tự chọn
+                </label>
+              </div>
+            </div>
+
+            <!-- RIGHT: WIND SLIDER, SPECS & REAL HOMESTAY APPLIANCES -->
+            <div style="display: flex; flex-direction: column; gap: 13px;">
+
+              <!-- SPECS SUMMARY OF SELECTED MODEL -->
+              <div class="sim-panel">
+                <div class="flex-between" style="margin-bottom: 10px;">
+                  <div>
+                    <div class="text-xs" style="color:#6EE7B7; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Thông số phiên bản đang chọn</div>
+                    <h2 id="specHeading" style="font-size: 20px; font-weight: 800; color: #FFFFFF;">AWM-1500D (Tiêu chuẩn Resort)</h2>
+                  </div>
+                  <span id="specBetzBadge" class="mono text-xs" style="padding:4px 9px; border-radius:8px; background:rgba(52,211,153,0.16); color:#6EE7B7;">Cp thực: 0.28</span>
+                </div>
+                <div class="spec-pills">
+                  <div class="spec-pill">
+                    <div class="spec-pill-lbl">Công suất định mức</div>
+                    <div id="specRated" class="spec-pill-val mono" style="color:#34D399;">550 W</div>
+                  </div>
+                  <div class="spec-pill">
+                    <div class="spec-pill-lbl">Đường kính &amp; Trọng lượng</div>
+                    <div id="specDimWeight" class="spec-pill-val mono">1.500 mm &bull; 280 kg</div>
+                  </div>
+                  <div class="spec-pill">
+                    <div class="spec-pill-lbl">Giá máy tham khảo</div>
+                    <div id="specPriceUsd" class="spec-pill-val mono">~3.200 USD</div>
+                  </div>
+                  <div class="spec-pill">
+                    <div class="spec-pill-lbl">Trọn gói lắp đặt dự kiến</div>
+                    <div id="specPriceVnd" class="spec-pill-val mono" style="color:#FCD34D;">75 – 110 triệu VNĐ</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- WIND SPEED SLIDER (0 - 35 m/s) -->
+              <div class="sim-panel">
+                <div class="flex-between">
+                  <span style="font-size: 13px; font-weight: 700;">💨 Thanh trượt Tốc độ gió (0 → 35 m/s)</span>
+                  <strong class="mono" style="font-size: 16px; color: #34D399;">
+                    <span id="valWind">7.0</span> m/s <span style="font-size:12px; color:#9ED3E8;">(<span id="valWindKmh">25.2</span> km/h)</span>
+                  </strong>
+                </div>
+                <div class="mt-2">
+                  <input id="sliderWind" type="range" min="0" max="35" step="0.5" value="7.0" oninput="onWindSlider()" />
+                </div>
+                <div class="flex-wrap mt-2">
+                  <button class="sim-btn" onclick="setWindQuick(1.5)">1,5 m/s (Lặng)</button>
+                  <button class="sim-btn" onclick="setWindQuick(6.5)">6,5 m/s (Gió biển)</button>
+                  <button class="sim-btn" onclick="setWindQuick(12.0)">12 m/s (Định mức)</button>
+                  <button class="sim-btn warn" onclick="setWindQuick(16.0)">16 m/s (Phanh Cut-out)</button>
+                  <button class="sim-btn danger" onclick="setWindQuick(34.0)">34 m/s (Bão cấp 12)</button>
+                </div>
+
+                <!-- LIVE POWER + NOISE OUTPUT -->
+                <div style="display:grid; grid-template-columns: 1.2fr 0.9fr 0.9fr; gap: 8px; margin-top: 12px;">
+                  <div style="padding:10px; border-radius:11px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.35);">
+                    <div class="text-xs" style="color:#A7F3D0;">Công suất phát thực</div>
+                    <div class="mono" style="font-size:24px; font-weight:800; color:#FFFFFF;"><span id="outPower">104</span> W</div>
+                  </div>
+                  <div style="padding:10px; border-radius:11px; background:rgba(6,19,30,0.6); border:1px solid rgba(148,197,224,0.16);">
+                    <div class="text-xs" style="color:#9ED3E8;">Độ ồn thực tế</div>
+                    <div class="mono" style="font-size:20px; font-weight:800; color:#38BDF8;"><span id="outNoise">39</span> dB</div>
+                  </div>
+                  <div style="padding:10px; border-radius:11px; background:rgba(6,19,30,0.6); border:1px solid rgba(148,197,224,0.16);">
+                    <div class="text-xs" style="color:#9ED3E8;">Lực đẩy gió</div>
+                    <div class="mono" style="font-size:20px; font-weight:800; color:#FCD34D;"><span id="outThrust">35</span> N</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REAL HOMESTAY APPLIANCE CONVERTER -->
+              <div class="sim-panel">
+                <div class="flex-between">
+                  <span style="font-size: 13px; font-weight: 700;">🏡 Quy đổi thiết bị thực tế trong Homestay</span>
+                  <span id="applianceStatus" class="mono text-xs" style="color:#6EE7B7;">Đủ tải phụ trợ</span>
+                </div>
+                <div class="appliance-grid">
+                  <div id="app_path" class="appliance-card powered">
+                    <div class="app-icon">💡</div>
+                    <div>
+                      <div class="text-xs" style="font-weight:700;">Đèn lối đi LED</div>
+                      <div id="app_path_txt" class="mono" style="font-size:11px; color:#A7F3D0;">Chạy ~4 bóng (10W)</div>
+                    </div>
+                  </div>
+                  <div id="app_garden" class="appliance-card powered">
+                    <div class="app-icon">🌿</div>
+                    <div>
+                      <div class="text-xs" style="font-weight:700;">Đèn sân vườn</div>
+                      <div id="app_garden_txt" class="mono" style="font-size:11px; color:#A7F3D0;">Chạy ~2 đèn (15W)</div>
+                    </div>
+                  </div>
+                  <div id="app_wifi" class="appliance-card powered">
+                    <div class="app-icon">📶</div>
+                    <div>
+                      <div class="text-xs" style="font-weight:700;">Router Wi-Fi Mesh</div>
+                      <div id="app_wifi_txt" class="mono" style="font-size:11px; color:#A7F3D0;">Chạy liên tục (15W)</div>
+                    </div>
+                  </div>
+                  <div id="app_charge" class="appliance-card powered">
+                    <div class="app-icon">📱</div>
+                    <div>
+                      <div class="text-xs" style="font-weight:700;">Trạm sạc ĐT/iPad</div>
+                      <div id="app_charge_txt" class="mono" style="font-size:11px; color:#A7F3D0;">Sạc ~1 thiết bị (20W)</div>
+                    </div>
+                  </div>
+                  <div class="appliance-card forbidden">
+                    <div class="app-icon" style="background:rgba(239,68,68,0.22);">🚫</div>
+                    <div>
+                      <div class="text-xs" style="font-weight:700; color:#FCA5A5;">KHÔNG chạy được Điều hòa (1.000–1.500W) hay thay thế 100% điện lưới</div>
+                      <div style="font-size:11px; color:#FECACA;">Liam F1 đóng vai trò nguồn phụ trợ ban đêm &amp; sạc duy trì ắc-quy trong hệ Hybrid.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOM CFD / SELF-SIMULATION PANEL (Visible when CUSTOM tab active) -->
+          <div id="customSimPanel" class="custom-panel">
+            <div class="flex-between" style="margin-bottom: 10px;">
+              <strong style="font-size: 13.5px; color: #67E8F9;">⚙️ Chế độ Tự mô phỏng (Custom / CFD Lab) — Tùy biến thông số vật lý theo ý bạn</strong>
+              <button class="sim-btn" onclick="resetCustomParams()">↺ Đặt lại chuẩn CFD</button>
+            </div>
+            <div class="grid-4">
+              <div>
+                <div class="flex-between text-xs"><span>Đường kính cánh (D)</span><strong class="mono" id="lblCustD">1.20 m</strong></div>
+                <input id="slCustD" type="range" min="0.5" max="2.0" step="0.05" value="1.2" oninput="onCustomChange()" />
+              </div>
+              <div>
+                <div class="flex-between text-xs"><span>Hiệu suất thực (Cp &le; 0.593)</span><strong class="mono" id="lblCustCp">0.28</strong></div>
+                <input id="slCustCp" type="range" min="0.15" max="0.45" step="0.01" value="0.28" oninput="onCustomChange()" />
+              </div>
+              <div>
+                <div class="flex-between text-xs"><span>Góc mở cánh (&alpha;)</span><strong class="mono" id="lblCustAngle">60°</strong></div>
+                <input id="slCustAngle" type="range" min="35" max="75" step="1" value="60" oninput="onCustomChange()" />
+              </div>
+              <div>
+                <div class="flex-between text-xs"><span>Mũi nón đón gió</span><strong class="mono" id="lblCustNose">Chuẩn F1</strong></div>
+                <div class="flex-wrap mt-2">
+                  <button id="cn_standard" class="sim-btn active" onclick="setNose('standard')">Chuẩn</button>
+                  <button id="cn_aero" class="sim-btn" onclick="setNose('aero')">Kéo dài</button>
+                  <button id="cn_blunt" class="sim-btn" onclick="setNose('blunt')">Mũi tù</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STORM ALERT BANNER (AT 14-35 m/s) -->
+          <div id="stormAlert" class="storm-alert">
+            <div>
+              <div id="stormAlertTitle" style="font-size:14px; font-weight:800;">⚠️ ĐẠT GIỚI HẠN CHỊU BÃO CẤP 12 (TIÊU CHUẨN IEC 61400-1 — 35 m/s)</div>
+              <div id="stormAlertDesc" class="text-xs mt-2" style="color:#FEE2E2;">
+                Phanh điện từ đã ngắt tải hoàn toàn. <strong>Khuyến nghị an toàn bắt buộc:</strong> Chủ homestay nên thao tác <strong>hạ trụ thép khớp gập trong 15 phút</strong> xuống mặt đất trước khi tâm bão lớn đổ bộ!
+              </div>
+            </div>
+            <button id="btnAlertTilt" class="sim-btn danger" style="padding:9px 14px;" onclick="togglePoleTilt()">⬇️ Hạ trụ khớp gập ngay (Mô phỏng 3D)</button>
+          </div>
+
+          <!-- 4 SAFETY ZONES BAR & CARDS -->
+          <div class="mt-4">
+            <div class="flex-between text-xs" style="color:#9ED3E8;">
+              <strong>4 Vùng Trạng thái An toàn (0 → 35 m/s)</strong>
+              <span class="mono">Ngưỡng chuẩn: Cut-in 2,5 m/s &bull; Phanh Cut-out 14 m/s &bull; Bão cấp 12: 35 m/s</span>
+            </div>
+            <div class="zone-track-wrap">
+              <div class="zone-track">
+                <div style="width: 7.14%; background: #64748B;" title="0 - 2.5 m/s"></div>
+                <div style="width: 32.86%; background: #10B981;" title="2.5 - 14 m/s"></div>
+                <div style="width: 31.43%; background: #F59E0B;" title="14 - 25 m/s"></div>
+                <div style="width: 28.57%; background: #EF4444;" title="25 - 35 m/s"></div>
+              </div>
+              <div id="zoneNeedle" class="zone-needle" style="left: 20%;"></div>
+            </div>
+
+            <div class="zones-4-grid">
+              <div id="zbox_1" class="zone-box">
+                <div class="mono text-xs" style="color:#94A3B8; font-weight:700;">VÙNG 1: 0 – 2,5 m/s</div>
+                <strong class="text-sm">Chưa đủ gió khởi động (Cut-in)</strong>
+                <p class="text-xs mt-2" style="color:#9ED3E8;">Áp lực gió chưa thắng ma sát khởi động. Rotor đứng yên 0 RPM, không phát điện.</p>
+              </div>
+              <div id="zbox_2" class="zone-box active">
+                <div class="mono text-xs" style="color:#34D399; font-weight:700;">VÙNG 2: 3 – 14 m/s</div>
+                <strong class="text-sm">Đang phát điện ổn định</strong>
+                <p class="text-xs mt-2" style="color:#9ED3E8;">Phát tối đa 100W (750D) hoặc 550W (1500D). Cấp đèn lối đi, sân vườn, Wi-Fi &amp; sạc ĐT.</p>
+              </div>
+              <div id="zbox_3" class="zone-box z-warn">
+                <div class="mono text-xs" style="color:#FBBF24; font-weight:700;">VÙNG 3: Từ 14 m/s</div>
+                <strong class="text-sm">Phanh điện từ &amp; Ngắt gió (Cut-out)</strong>
+                <p class="text-xs mt-2" style="color:#9ED3E8;">Tự động xả tải qua điện trở phanh (Dump Load), ngắt phát điện và ghìm hãm rotor an toàn.</p>
+              </div>
+              <div id="zbox_4" class="zone-box z-storm">
+                <div class="mono text-xs" style="color:#F87171; font-weight:700;">VÙNG 4: Lên đến 35 m/s</div>
+                <strong class="text-sm">Giới hạn bão cấp 12 (IEC 61400-1)</strong>
+                <p class="text-xs mt-2" style="color:#9ED3E8;">Khóa tĩnh 0 RPM. Khuyến nghị <strong>hạ trụ thép khớp gập trong 15 phút</strong> trước khi bão đổ bộ.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: COMPARE 750D vs 1500D + TRANSPARENCY ==================== -->
+    <section id="transparency" class="section section-alt">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Minh bạch số liệu &bull; Phản biện kỹ thuật trung thực</div>
+          <h2 class="section-title">Quảng cáo vs. Thực tế &amp; So sánh AWM-750D / AWM-1500D</h2>
+          <p class="section-desc">
+            Nỗi lo lớn nhất của chủ Eco-homestay là thông tin mập mờ, thổi phồng hiệu suất. Dưới đây là đối chiếu thẳng thắn giữa tuyên bố thương mại cập nhật từ <strong>2024 trở đi</strong>, giới hạn vật lý thực tế và cảnh báo kết cấu bắt buộc.
+          </p>
+        </div>
+
+        <!-- SIDE-BY-SIDE SPEC COMPARISON TABLE -->
+        <div class="table-wrap mt-4 reveal">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Tiêu chí kỹ thuật &amp; đầu tư</th>
+                <th>AWM-750D (Cỡ nhỏ — Trưng bày &amp; Phụ trợ nhẹ)</th>
+                <th>AWM-1500D (Cỡ chuẩn Eco-Homestay)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Công suất định mức (Rated Power)</strong></td>
+                <td class="mono"><strong style="color:var(--emerald);">100 W</strong> (ở gió định mức ~12–14 m/s)</td>
+                <td class="mono"><strong style="color:var(--emerald);">550 W</strong> (ở gió định mức ~12–14 m/s)</td>
+              </tr>
+              <tr>
+                <td><strong>Công suất thực tế tại gió biển VN (5–7 m/s)</strong></td>
+                <td class="mono">~12 – 32 W (đèn lối đi nhỏ, Wi-Fi phụ)</td>
+                <td class="mono">~45 – 125 W (đèn sân vườn, Wi-Fi, sạc ĐT/iPad)</td>
+              </tr>
+              <tr>
+                <td><strong>Đường kính cánh xoắn &amp; Trọng lượng</strong></td>
+                <td class="mono">Ø 750 mm &bull; Nặng <strong>60 kg</strong></td>
+                <td class="mono">Ø 1.500 mm &bull; Nặng <strong>280 kg</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Giá máy tham khảo &amp; Trọn gói VN</strong></td>
+                <td>~1.700 USD (chỉ máy) &bull; Dự kiến trọn gói ~50–65 tr VNĐ</td>
+                <td>~3.200 USD (chỉ máy) &bull; <strong>Trọn gói ~75 – 110 triệu VNĐ</strong> (gồm bộ điều khiển, trụ thép, lắp đặt)</td>
+              </tr>
+              <tr>
+                <td><strong>Yêu cầu lắp đặt &amp; An toàn bão</strong></td>
+                <td colspan="2">Bắt buộc lắp trên <strong>trụ thép độc lập chống ăn mòn muối biển</strong> (khuyến nghị trụ khớp gập hạ trong 15 phút). Độ ồn <strong>&lt; 45 dB</strong>, ngắt gió từ 14 m/s, giới hạn chịu bão 35 m/s (IEC 61400-1).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ADS (2024+) VS REALITY CARDS -->
+        <div class="truth-grid reveal">
+          <div class="truth-card hype">
+            <div class="flex-between">
+              <span class="badge-tag tag-amber">Tuyên bố của hãng (Cập nhật mốc 2024+)</span>
+              <span class="mono text-xs muted">Commercial Spec</span>
+            </div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-top: 12px;">Từ truyền thông 2014 đến thông số thương mại 2024+</h3>
+            <ul class="text-sm muted mt-3" style="padding-left: 18px; line-height: 1.8;">
+              <li><strong>Điều chỉnh thực tế từ 2024 trở đi:</strong> Thay vì con số gây sốt năm 2014 (từng quảng bá tới 1.500 kWh/năm &amp; 1.500W), dòng thương mại AWM giai đoạn 2024+ định vị lại ở mức công suất định mức khiêm tốn và thực tế hơn: <strong>100 W (AWM-750D)</strong> và <strong>550 W (AWM-1500D)</strong>.</li>
+              <li><strong>Điểm mạnh hãng nhấn mạnh (2024+):</strong> Thiết kế cánh xoắn Archimedes êm ái <strong>&lt; 45 dB</strong> phù hợp khu dân cư/nghỉ dưỡng, tự xoay đón gió đa hướng (Passive Yaw), tích hợp phanh điện từ ngắt an toàn từ 14 m/s và đạt chuẩn chịu gió bão IEC 61400-1 đến 35 m/s.</li>
+              <li><strong>Định hướng ứng dụng của hãng:</strong> Chuyển hẳn sang phân khúc <em>micro-wind</em> kết hợp pin lưu trữ và điện mặt trời (Hybrid) cho chiếu sáng độc lập, trạm cảm biến, du lịch sinh thái thay vì thay thế điện lưới gia đình.</li>
+            </ul>
+          </div>
+
+          <div class="truth-card reality">
+            <div class="flex-between">
+              <span class="badge-tag tag-emerald">Thực tế &amp; Phản biện kỹ thuật (Nhóm 6)</span>
+              <span class="mono text-xs muted">Engineering Audit</span>
+            </div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-top: 12px;">3 sự thật không thể né tránh trước khi đầu tư</h3>
+            <ul class="text-sm muted mt-3" style="padding-left: 18px; line-height: 1.8;">
+              <li><strong>Giới hạn vật lý Betz ($C_{p,\max} = 59,3\%$):</strong> Thực nghiệm khí động học CFD cho thấy tua-bin xoắn ốc đạt hiệu suất thực $C_p \approx 0,24 - 0,30$. Vì năng lượng gió tỷ lệ với $v^3$, ở gió biển trung bình 5–6,5 m/s, sản lượng điện thực tế <strong>thấp hơn rất nhiều</strong> so với công suất đỉnh 550W ghi trên nhãn.</li>
+              <li><strong>Hoàn vốn tiền điện mất 15 – 20 năm:</strong> Nếu chỉ tính tiền điện tiết kiệm theo biểu giá EVN cho khoản đầu tư 75–110 triệu VNĐ, thời gian hoàn vốn thuần kéo dài <strong>15 – 20 năm</strong> — không khả thi nếu mua chỉ để "tiết kiệm hóa đơn điện".</li>
+              <li><strong>Nhiễu loạn hàng nhái $50 trên Amazon/sàn TMĐT:</strong> Rất nhiều mô hình nhựa in 3D/đồ chơi giá ~$50 gắn mác "Liam F1 mini" chỉ phát 2–5W, không có phanh điện từ và dễ văng cánh khi gió giật. Chủ đầu tư cần phân biệt rạch ròi với máy công nghiệp nặng 60–280 kg.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MANDATORY STRUCTURAL INSTALLATION WARNING -->
+        <div class="struct-warning reveal">
+          <div>
+            <div class="flex-wrap" style="margin-bottom: 8px;">
+              <span class="badge-tag tag-red">⚠️ CẢNH BÁO LẮP ĐẶT THỰC TẾ BẮT BUỘC</span>
+              <span class="mono text-xs" style="color:var(--red); font-weight:700;">Tải trọng động 60 – 280 kg</span>
+            </div>
+            <h3 style="font-size: 21px; font-weight: 800; color: var(--ink-main);">
+              Tuyệt đối KHÔNG lắp Liam F1 lên mái lá, mái gỗ hay mái tôn homestay!
+            </h3>
+            <p class="text-sm muted mt-2">
+              Với khối lượng máy <strong>60 kg (AWM-750D)</strong> đến <strong>280 kg (AWM-1500D)</strong> cộng thêm lực xô ngang và rung động cộng hưởng khi gió giật, kết cấu mái lá/mái tôn của bungalow sẽ bị võng, dột hoặc gây tiếng ù rung truyền trực tiếp xuống phòng ngủ khách.
+            </p>
+            <div class="flex-wrap mt-3">
+              <span class="badge-tag tag-emerald">✓ Bắt buộc: Trụ thép độc lập + Móng bê tông riêng</span>
+              <span class="badge-tag tag-emerald">✓ Phủ mạ kẽm nhúng nóng / Epoxy chống muối biển</span>
+              <span class="badge-tag tag-amber">✓ Ưu tiên: Trụ khớp gập hạ trong 15 phút trước bão</span>
+            </div>
+          </div>
+
+          <!-- SIMPLE SVG DIAGRAM: ROOF (NO) vs TILT-DOWN POLE (YES) -->
+          <div style="background:var(--bg-card); border-radius:16px; padding:12px; border:1px solid var(--border);">
+            <svg viewBox="0 0 340 160" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh không lắp trên mái lá và bắt buộc lắp trên trụ thép độc lập">
+              <!-- Left: Roof NO -->
+              <rect x="8" y="8" width="154" height="144" rx="10" fill="rgba(220,38,38,0.06)" stroke="rgba(220,38,38,0.35)"/>
+              <polygon points="32,102 85,68 138,102" fill="#B45309" opacity="0.8"/>
+              <rect x="44" y="102" width="82" height="34" fill="#92400E" opacity="0.6"/>
+              <line x1="85" y1="68" x2="85" y2="44" stroke="#475569" stroke-width="3"/>
+              <circle cx="85" cy="40" r="10" fill="#CBD5E1" stroke="#475569"/>
+              <line x1="65" y1="24" x2="105" y2="62" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="105" y1="24" x2="65" y2="62" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="85" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626" font-family="Be Vietnam Pro, sans-serif">KHÔNG LẮP MÁI LÁ / TÔN</text>
+
+              <!-- Right: Pole YES -->
+              <rect x="178" y="8" width="154" height="144" rx="10" fill="rgba(5,150,105,0.07)" stroke="rgba(5,150,105,0.4)"/>
+              <rect x="232" y="124" width="46" height="12" rx="2" fill="#64748B"/>
+              <line x1="255" y1="124" x2="255" y2="46" stroke="#0F304D" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="255" cy="112" r="5" fill="#F59E0B"/>
+              <!-- Dashed tilt-down arrow -->
+              <path d="M258,64 Q295,66 308,116" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="255" cy="40" r="11" fill="#10B981" stroke="#092136" stroke-width="1.5"/>
+              <text x="298" y="84" font-size="9" font-weight="700" fill="#059669" font-family="Be Vietnam Pro, sans-serif">Gập 15p</text>
+              <text x="255" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Be Vietnam Pro, sans-serif">TRỤ THÉP KHỚP GẬP ĐỘC LẬP</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: HYBRID 18h-06h & GREEN CHECK-IN ==================== -->
+    <section id="hybrid-checkin" class="section">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Định vị giải pháp đúng &bull; Tối ưu giá trị đầu tư</div>
+          <h2 class="section-title">Mô hình Hybrid (Solar + Gió đêm) &amp; Điểm nhấn Check-in Xanh</h2>
+          <p class="section-desc">
+            Liam F1 không nên đứng đơn độc. Khi kết hợp đúng vào <strong>hệ Hybrid điện mặt trời ban ngày + gió đêm 18h–06h</strong> và tận dụng làm <strong>biểu tượng kiến trúc Check-in Xanh</strong>, bài toán kinh tế cho Eco-homestay thay đổi hoàn toàn.
+          </p>
+        </div>
+
+        <div class="grid-2 mt-4 reveal">
+          <!-- LEFT: HYBRID 24H INTERACTIVE CHART -->
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <h3 style="font-size: 20px; font-weight: 800;">1. Hệ Hybrid: Nắng ngày (06h–18h) + Gió đêm (18h–06h)</h3>
+                <p class="text-xs muted mt-2">Chọn vùng địa lý Việt Nam để xem cách gió chiều tối &amp; ban đêm bù đắp khi điện mặt trời tắt nắng.</p>
+              </div>
+              <span id="regionWindBadge" class="badge-tag tag-emerald mono">6,8 m/s</span>
+            </div>
+
+            <div class="mt-3">
+              <select id="selRegion" class="select-input" onchange="onRegionChange()">
+                <option value="muine">Mũi Né – Ninh Thuận (Gió TB 6,8 m/s — Gió biển mạnh chiều tối)</option>
+                <option value="lyson">Lý Sơn – Côn Đảo (Gió TB 7,4 m/s — Ưu tiên sơn kháng muối biển)</option>
+                <option value="nhatrang">Nha Trang – Cam Ranh (Gió TB 6,2 m/s — Gió đêm ổn định)</option>
+                <option value="danang">Đà Nẵng – Hội An (Gió TB 5,8 m/s — Cần trụ khớp gập mùa bão)</option>
+                <option value="phuquoc">Phú Quốc (Gió TB 5,6 m/s — Bãi mở hướng biển)</option>
+                <option value="dalat">Đà Lạt – Đồi gió cao nguyên (Gió TB 5,4 m/s — Farmstay sườn đồi)</option>
+              </select>
+            </div>
+
+            <div class="canvas-box mt-3" style="height: 200px;">
+              <canvas id="hybrid24Chart" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
+
+            <div class="flex-between mt-3">
+              <p id="regionAdvice" class="text-xs muted" style="flex:1;"></p>
+              <button class="btn-pill emerald" onclick="loadRegionToSim()">Thử gió vùng này trên 3D &uarr;</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: RESORT GREEN CHECK-IN PREVIEW + VALUE CALCULATOR -->
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <h3 style="font-size: 20px; font-weight: 800;">2. Điểm nhấn Check-in Xanh &amp; Phối cảnh Resort</h3>
+                <p class="text-xs muted mt-2">Độ ồn <strong>&lt; 45 dB</strong> êm như tiếng thì thầm, màu cánh đồng bộ với bộ chọn màu ở trên.</p>
+              </div>
+              <span id="archColorBadge" class="badge-tag tag-emerald">Trắng nguyên bản</span>
+            </div>
+
+            <div class="flex-between mt-3">
+              <div class="seg-group">
+                <button id="bg_bungalow" class="seg-btn active" onclick="setArchBackdrop('bungalow')">Eco-Homestay ven biển</button>
+                <button id="bg_farm" class="seg-btn" onclick="setArchBackdrop('farm')">Farmstay đồi núi</button>
+                <button id="bg_villa" class="seg-btn" onclick="setArchBackdrop('villa')">Boutique Resort</button>
+              </div>
+            </div>
+
+            <div class="canvas-box mt-3" style="height: 185px;">
+              <canvas id="archPreviewCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
+
+            <div class="mt-3">
+              <div class="flex-between text-xs">
+                <span>Khung giờ trải nghiệm (Ban ngày Solar ↔ Ban đêm 18h–06h Liam F1)</span>
+                <strong id="lightLabel" class="mono" style="color:var(--emerald);">Hoàng hôn (18:00)</strong>
+              </div>
+              <input id="sliderLight" type="range" min="0" max="100" step="1" value="62" oninput="drawArchPreview()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- DUAL VALUE CALCULATOR (HONEST ELECTRICITY ROI vs BRANDING ROI) -->
+        <div class="hybrid-hero-card mt-4 reveal">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <div class="badge-tag" style="background:rgba(52,211,153,0.2); color:#6EE7B7;">BÀI TOÁN GIÁ TRỊ KÉP CHO CHỦ HOMESTAY</div>
+              <h3 style="font-size: 24px; font-weight: 800; margin-top: 10px;">Tại sao đầu tư 90 triệu VNĐ vẫn có thể xứng đáng?</h3>
+              <p class="text-sm mt-2" style="color: #CBEAF7;">
+                Kéo thử thanh dưới đây để so sánh <strong>hoàn vốn thuần tiền điện (15–20 năm)</strong> với <strong>giá trị truyền thông Check-in Xanh</strong> (tăng lượng khách thích du lịch bền vững &amp; chụp ảnh check-in cùng điêu khắc gió độc bản).
+              </p>
+              <div class="mt-4">
+                <div class="flex-between text-xs" style="color:#A7F3D0;">
+                  <span>Giả định tăng thêm lượt đặt phòng / tháng nhờ góc Check-in Xanh</span>
+                  <strong class="mono" style="font-size:14px; color:#FFFFFF;"><span id="valExtraBookings">3</span> đêm/tháng (1,2 tr/đêm)</strong>
+                </div>
+                <input id="sliderExtraBookings" type="range" min="0" max="8" step="1" value="3" oninput="updateDualValue()" />
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="padding:16px; border-radius:16px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);">
+                <div class="text-xs" style="color:#FCD34D; font-weight:700;">CHỈ TÍNH TIỀN ĐIỆN (EVN)</div>
+                <div class="mono" style="font-size:24px; font-weight:800; margin:6px 0;"><span id="roiElecOnly">~18,5</span> năm</div>
+                <div class="text-xs" style="color:#CBEAF7;">Tiết kiệm ~4,8 tr đ/năm (1 trụ AWM-1500D ở gió 6,5 m/s).</div>
+              </div>
+              <div style="padding:16px; border-radius:16px; background:rgba(16,185,129,0.22); border:1px solid rgba(52,211,153,0.5);">
+                <div class="text-xs" style="color:#6EE7B7; font-weight:700;">ĐIỆN + CHECK-IN XANH</div>
+                <div class="mono" style="font-size:24px; font-weight:800; margin:6px 0;"><span id="roiCombined">~2,1</span> năm</div>
+                <div class="text-xs" style="color:#E6FAF2;">Bao gồm điện phụ trợ đêm + giá trị marketing &amp; thu hút khách Eco.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 2D AERODYNAMIC LOUPE + REAL <45 dB SOUND LAB ==================== -->
+    <section id="aerodynamics-sound" class="section section-alt">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">Kiểm chứng trực quan &bull; Khí động học &amp; Âm thanh thực tế</div>
+          <h2 class="section-title">Vì sao Liam F1 êm &lt; 45 dB &amp; tự quay từ gió nhẹ?</h2>
+          <p class="section-desc">
+            Quan sát mặt cắt 2D dòng khí tạo lực kép <strong>Đẩy (+P) &amp; Hút (-P)</strong> trong khe cánh xoắn, đồng thời bấm nghe thử trực tiếp âm thanh thật (Web Audio API) đặt cạnh tiếng sóng biển đêm.
+          </p>
+        </div>
+
+        <div class="grid-2 mt-4 reveal">
+          <!-- LEFT: 2D LOUPE + 5-STEP EXPLAINER -->
+          <div class="card">
+            <div class="flex-between">
+              <h3 style="font-size: 20px; font-weight: 800;">Kính lúp 2D Khe cánh xoắn ốc</h3>
+              <div class="seg-group">
+                <button id="tab2d_loupe" class="seg-btn active" onclick="set2DTab('loupe')">🔍 Cắt dọc khe cánh</button>
+                <button id="tab2d_front" class="seg-btn" onclick="set2DTab('front')">🌀 Mặt chính diện</button>
+              </div>
+            </div>
+            <div class="canvas-box mt-3" style="height: 250px; background: #061523;">
+              <canvas id="canvas2D" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
+            <div class="mt-3" style="padding:12px 14px; border-radius:12px; background:var(--bg-soft);">
+              <div class="flex-between">
+                <strong id="stepTitle" class="text-sm" style="color:var(--emerald);">1. Gió lướt sâu dọc 3 khe xoắn 120°</strong>
+                <div class="flex-wrap">
+                  <button class="btn-pill" style="padding:4px 10px;" onclick="prevStep()">◀</button>
+                  <span id="stepBadge" class="mono text-xs muted">1/4</span>
+                  <button class="btn-pill" style="padding:4px 10px;" onclick="nextStep()">▶</button>
+                </div>
+              </div>
+              <p id="stepText" class="text-xs muted mt-2"></p>
+            </div>
+          </div>
+
+          <!-- RIGHT: REAL WEB AUDIO API SOUND LAB -->
+          <div class="card">
+            <div class="flex-between">
+              <h3 style="font-size: 20px; font-weight: 800;">Phòng Nghe Thử Độ Ồn Thực Tế (&lt; 45 dB)</h3>
+              <span id="audioDbBadge" class="badge-tag tag-emerald mono">Đang tắt tiếng</span>
+            </div>
+            <p class="text-xs muted mt-2">
+              Nỗi lo khách nghỉ dưỡng mất ngủ ban đêm: Hãy nghe thử <strong>Liam F1 (&lt; 45 dB)</strong> rồi so trực tiếp với <strong>Sóng biển đêm (~50 dB)</strong> và <strong>Tuabin 3 cánh (~63 dB)</strong>.
+            </p>
+
+            <div class="flex-between mt-3">
+              <button class="btn-pill soft-emerald" onclick="playTestChime()">🔊 Test loa (Chuông 0.3s)</button>
+              <button class="btn-pill" onclick="stopSound()">⏹ Dừng âm thanh</button>
+            </div>
+
+            <div class="sound-grid mt-3">
+              <button id="snd_liam" class="sound-btn" onclick="toggleSound('liam')">
+                <div style="font-weight:700; font-size:13px;">1. Liam F1 (&lt; 45 dB)</div>
+                <div class="mono text-xs muted">Êm như tiếng thì thầm</div>
+              </button>
+              <button id="snd_waves" class="sound-btn" onclick="toggleSound('waves')">
+                <div style="font-weight:700; font-size:13px;">2. Sóng biển đêm (~50 dB)</div>
+                <div class="mono text-xs muted">Rì rào át hoàn toàn tiếng cánh</div>
+              </button>
+              <button id="snd_ac" class="sound-btn" onclick="toggleSound('ac')">
+                <div style="font-weight:700; font-size:13px;">3. Điều hòa ngủ (~40 dB)</div>
+                <div class="mono text-xs muted">Tiếng gió trong phòng kín</div>
+              </button>
+              <button id="snd_hawt" class="sound-btn" onclick="toggleSound('hawt')">
+                <div style="font-weight:700; font-size:13px;">4. Tuabin 3 cánh (~63 dB)</div>
+                <div class="mono text-xs muted">Tiếng rít VÙ-VÙ chém gió</div>
+              </button>
+            </div>
+
+            <div class="mt-3">
+              <div class="flex-between text-xs">
+                <span>Âm lượng nghe thử</span>
+                <strong id="volText" class="mono">85%</strong>
+              </div>
+              <input id="sliderVol" type="range" min="0" max="100" step="5" value="85" oninput="updateAudioVolume()" />
+            </div>
+
+            <div class="canvas-box mt-3" style="height: 100px; background: #061523; position: relative;">
+              <canvas id="audioWaveCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+              <div id="liveDbMeter" class="mono" style="position:absolute; top:8px; right:10px; font-size:11.5px; font-weight:700; color:#34D399; background:rgba(6,21,35,0.85); padding:2px 8px; border-radius:6px;">-- dB(A)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: TEST 15s & GLOSSARY ==================== -->
+    <section id="feedback-glossary" class="section">
+      <div class="container">
+        <div class="grid-2 reveal">
+          <div class="card">
+            <div class="eyebrow">Giai đoạn Test &bull; Tư duy Thiết kế Nhóm 6</div>
+            <h3 style="font-size: 22px; font-weight: 800;">Phiếu đánh giá nhanh 15 giây</h3>
+            <p class="text-xs muted mt-2">Ghi nhận phản hồi của chủ homestay / khán giả sau khi tự trải nghiệm mô phỏng minh bạch.</p>
+
+            <div class="mt-3">
+              <label for="testWorry" class="text-xs" style="font-weight:700; display:block; margin-bottom:6px;">1. Thông tin nào giúp bạn giải tỏa nghi ngờ nhiều nhất?</label>
+              <select id="testWorry" class="select-input">
+                <option value="So sánh AWM-750D vs 1500D & quy đổi thiết bị">So sánh AWM-750D vs 1500D &amp; quy đổi thiết bị thực tế</option>
+                <option value="Minh bạch Quảng cáo vs Thực tế & cảnh báo mái">Minh bạch Quảng cáo vs. Thực tế &amp; cảnh báo lắp mái</option>
+                <option value="Cơ chế phanh 14 m/s & hạ trụ khớp gập 15p">Cơ chế phanh 14 m/s &amp; hạ trụ khớp gập 15 phút</option>
+                <option value="Phối màu cánh Resort & nghe thử <45 dB">Phối màu cánh cho Resort &amp; nghe thử &lt;45 dB</option>
+              </select>
+            </div>
+
+            <div class="mt-3">
+              <div class="text-xs" style="font-weight:700; margin-bottom:4px;">2. Mức độ tin cậy &amp; rõ ràng của giải pháp:</div>
+              <div id="starGroup" class="flex-wrap">
+                <button type="button" class="star-btn lit" onclick="setRating(1)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(2)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(3)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(4)">★</button>
+                <button type="button" class="star-btn lit" onclick="setRating(5)">★</button>
+                <span id="ratingText" class="mono text-xs muted">5 / 5 sao</span>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <textarea id="testNote" class="text-input" rows="2" placeholder="Góp ý thêm cho Nhóm 6 (không bắt buộc)..."></textarea>
+            </div>
+            <div class="flex-between mt-3">
+              <button class="btn-pill emerald" style="padding:10px 18px;" onclick="submitTestForm()">Gửi đánh giá Test</button>
+              <span id="testConfirm" class="text-xs" style="color:var(--emerald); font-weight:700;"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <h3 style="font-size: 22px; font-weight: 800;">Từ điển Kỹ thuật nhanh</h3>
+                <p class="text-xs muted">Tra cứu các thuật ngữ điện gió &amp; an toàn bão.</p>
+              </div>
+              <input id="glossarySearch" class="text-input" style="width:190px;" type="text" placeholder="Tìm thuật ngữ..." oninput="renderGlossary()" />
+            </div>
+            <div id="glossaryGrid" class="glossary-grid" style="max-height: 295px; overflow-y: auto; padding-right: 4px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="padding: 28px 20px; text-align: center; font-size: 12.5px; color: var(--ink-muted); border-top: 1px solid var(--border); background: var(--bg-card);">
+    <strong>Liam F1 Vietnam — Dự án Nghiên cứu Nhóm 6 (Môn Tư duy Thiết kế)</strong><br/>
+    Thiết kế theo triết lý Minh bạch Kỹ thuật &bull; Hướng tới Eco-Homestay &amp; Farmstay ven biển, đồi núi Việt Nam.
+  </footer>
+
+  <!-- DESIGN THINKING DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDTDrawer()"></div>
+  <aside id="dtDrawer" class="dt-drawer" aria-label="Hồ sơ Design Thinking Nhóm 6">
+    <div class="flex-between">
+      <span class="badge-tag tag-emerald">Hồ sơ Design Thinking — Nhóm 6</span>
+      <button class="btn-pill" onclick="closeDTDrawer()">Đóng ✕</button>
+    </div>
+    <h2 style="font-size: 23px; font-weight: 800; margin-top: 12px;">Giải bài toán "Thiếu thông tin minh bạch" về Tua-bin gió Liam F1</h2>
+    <div class="mt-3" style="padding:14px; border-radius:14px; background:var(--bg-soft); font-size:12.5px; line-height:1.7;">
+      <strong>5 Bước Tư duy Thiết kế của Nhóm 6:</strong>
+      <ol style="padding-left:18px; margin-top:6px;">
+        <li><strong>Empathize:</strong> Chủ Eco-homestay muốn dùng năng lượng xanh nhưng hoang mang vì thông tin mập mờ, sợ hàng nhái $50, sợ bão cấp 12, sợ ồn và hỏng mái lá.</li>
+        <li><strong>Define:</strong> Xây dựng công cụ mô phỏng trực quan, minh bạch tuyệt đối giữa Quảng cáo vs. Thực tế.</li>
+        <li><strong>Ideate:</strong> So sánh trực tiếp AWM-750D &amp; AWM-1500D, quy đổi sang thiết bị homestay thật, mô phỏng hạ trụ khớp gập 15 phút &amp; định vị mô hình Hybrid + Check-in Xanh.</li>
+        <li><strong>Prototype:</strong> Website Eco-Tech tương tác 3D/2D + Phòng nghe thử âm thanh thật.</li>
+        <li><strong>Test:</strong> Ghi nhận trực tiếp tương tác và phiếu đánh giá 15 giây ngay trên lớp.</li>
+      </ol>
+    </div>
+
+    <div class="mt-4" style="padding:14px; border-radius:14px; background:var(--bg-soft);">
+      <div class="flex-between text-xs">
+        <strong>Thống kê phiên Test hiện tại</strong>
+        <span class="mono" style="color:var(--emerald); font-weight:700;">TB: <span id="dtAvgScore">5.0</span>/5 ★</span>
+      </div>
+      <div class="grid-2 mt-3" style="gap:8px; font-size:11.5px;">
+        <div style="padding:9px; border-radius:10px; background:var(--bg-card);">Gió tối đa đã thử: <strong id="dtMaxWind" class="mono">7.0 m/s</strong></div>
+        <div style="padding:9px; border-radius:10px; background:var(--bg-card);">Số phiếu Test: <strong id="dtFbCount" class="mono">2</strong></div>
+        <div style="padding:9px; border-radius:10px; background:var(--bg-card);">Thử âm thanh: <strong id="dtAudioStat">Chưa thử</strong></div>
+        <div style="padding:9px; border-radius:10px; background:var(--bg-card);">Thử hạ trụ bão: <strong id="dtTiltStat">Chưa thử</strong></div>
+      </div>
+      <div class="flex-wrap mt-3">
+        <button class="btn-pill soft-emerald" onclick="resetAnalyticsZero()">🔄 Reset số liệu Test về 0</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. SPECIFICATIONS & STATE (HONEST 2024+ DATA)
+      // =====================================================================
+      const RHO = 1.225;
+      const MODELS = {
+        AWM750: {
+          id: 'AWM750',
+          name: 'AWM-750D',
+          heading: 'AWM-750D (Gọn nhẹ — Phụ trợ & Trưng bày)',
+          diameter: 0.75,
+          ratedW: 100,
+          weightKg: 60,
+          priceUsd: '~1.700 USD',
+          priceVnd: '~50 – 65 triệu VNĐ',
+          cp: 0.27,
+          scale3D: 0.62
+        },
+        AWM1500: {
+          id: 'AWM1500',
+          name: 'AWM-1500D',
+          heading: 'AWM-1500D (Tiêu chuẩn Eco-Homestay)',
+          diameter: 1.50,
+          ratedW: 550,
+          weightKg: 280,
+          priceUsd: '~3.200 USD',
+          priceVnd: '75 – 110 triệu VNĐ',
+          cp: 0.28,
+          scale3D: 1.0
+        },
+        CUSTOM: {
+          id: 'CUSTOM',
+          name: 'Tự mô phỏng (CFD)',
+          heading: 'Chế độ Tự mô phỏng (Tùy chỉnh CFD)',
+          diameter: 1.20,
+          ratedW: 360,
+          weightKg: 170,
+          priceUsd: 'Tùy cấu hình',
+          priceVnd: 'Tùy cấu hình',
+          cp: 0.28,
+          scale3D: 0.84
+        }
+      };
+
+      const REGIONS = {
+        muine:    { name: 'Mũi Né – Ninh Thuận', vMean: 6.8, note: 'Nắng gắt 9h–15h cho Solar và gió biển mạnh lên từ 17h–04h — bộ đôi Hybrid lý tưởng cho đèn sân vườn & Wi-Fi.' },
+        lyson:    { name: 'Lý Sơn – Côn Đảo', vMean: 7.4, note: 'Gió đảo mạnh quanh năm; bắt buộc dùng trụ thép mạ kẽm nhúng nóng + sơn epoxy kháng muối biển.' },
+        nhatrang: { name: 'Nha Trang – Cam Ranh', vMean: 6.2, note: 'Gió biển chiều tối ổn định, giúp nuôi tải chiếu sáng lối đi & sạc pin phụ trợ ban đêm.' },
+        danang:   { name: 'Đà Nẵng – Hội An', vMean: 5.8, note: 'Lưu ý mùa bão tháng 9–11: nên lắp trụ thép khớp gập để hạ xuống đất trong 15 phút khi có bão lớn.' },
+        phuquoc:  { name: 'Phú Quốc', vMean: 5.6, note: 'Gió mùa rõ rệt; vị trí lắp đặt cần thoáng gió hướng biển, cách xa tán cây cao.' },
+        dalat:    { name: 'Đà Lạt – Đồi gió cao nguyên', vMean: 5.4, note: 'Phù hợp Farmstay sườn đồi thoáng gió; kết hợp màu cánh Gỗ mộc hoặc Xanh lá sinh thái rất ăn nhập cảnh quan.' }
+      };
+
+      const NOSE_FACTORS = {
+        standard: { eff: 1.00, noise: 0.0, label: 'Chuẩn F1' },
+        aero:     { eff: 1.04, noise: -1.2, label: 'Kéo dài' },
+        blunt:    { eff: 0.87, noise: 3.8, label: 'Mũi tù' }
+      };
+
+      const STATE = {
+        modelKey: 'AWM1500',
+        windSpeed: 7.0,
+        bladeColor: '#F8FAFC',
+        bladeColorName: 'Trắng nguyên bản',
+        bladeOpacity: 1.0,
+        bladeAngle: 60,
+        noseType: 'standard',
+        poleTilted: false,
+        tiltAngleCur: 0,
+        tiltAngleTarget: 0,
+        drag3DEnabled: true,
+        paused: false,
+        region: 'muine',
+        archBg: 'bungalow',
+        tab2D: 'loupe',
+        step: 1,
+        rotorAngle: 0,
+        flowClock: 0,
+        rating: 5,
+        windFxOn: true,
+        telemetry: {}
+      };
+
+      // =====================================================================
+      // 2. HONEST PHYSICS ENGINE (4 ZONES: 0-2.5 | 2.5-14 | 14-25 | 25-35 m/s)
+      // =====================================================================
+      function computePhysics() {
+        const m = MODELS[STATE.modelKey];
+        const D = STATE.modelKey === 'CUSTOM' ? (parseFloat(document.getElementById('slCustD').value) || 1.2) : m.diameter;
+        const cpBase = STATE.modelKey === 'CUSTOM' ? (parseFloat(document.getElementById('slCustCp').value) || 0.28) : m.cp;
+        const ratedW = STATE.modelKey === 'CUSTOM' ? Math.round(0.5 * RHO * Math.PI * (D / 2) * (D / 2) * Math.pow(12.2, 3) * cpBase) : m.ratedW;
+
+        const R = D / 2;
+        const A = Math.PI * R * R;
+        const v = STATE.windSpeed;
+        const nose = NOSE_FACTORS[STATE.noseType] || NOSE_FACTORS.standard;
+        const dAng = STATE.bladeAngle - 60;
+        const bladeEff = Math.max(0.5, Math.exp(-(dAng * dAng) / (2 * 24 * 24)));
+
+        const thrust = 0.5 * RHO * A * v * v * 0.65;
+        let zone = 2;
+        let zoneLabel = 'Vùng 2: Đang phát điện';
+        let power = 0;
+        let rpm = 0;
+        let brakePct = 0;
+        let noise = 26;
+
+        if (STATE.poleTilted) {
+          zone = v >= 25 ? 4 : (v >= 14 ? 3 : 1);
+          zoneLabel = 'Trụ đã hạ khớp gập an toàn';
+          power = 0; rpm = 0; brakePct = 100; noise = 25;
+        } else if (v <= 2.5) {
+          zone = 1;
+          zoneLabel = 'Vùng 1: Chưa đủ gió khởi động (Cut-in)';
+          power = 0; rpm = 0; brakePct = 0; noise = 26;
+        } else if (v < 14.0) {
+          zone = 2;
+          zoneLabel = 'Vùng 2: Đang phát điện ổn định';
+          const pWind = 0.5 * RHO * A * v * v * v;
+          const ramp = Math.min(1, Math.pow((v - 2.3) / 4.0, 0.55));
+          const rawP = pWind * cpBase * ramp * bladeEff * nose.eff;
+          power = Math.min(ratedW, rawP);
+          // Realistic TSR ~ 1.85 for spiral turbine
+          const tsr = 1.85 * (0.7 + 0.3 * ramp);
+          const omega = (tsr * v) / Math.max(0.35, R);
+          rpm = Math.min(390, (omega * 60) / (2 * Math.PI));
+          brakePct = 0;
+          noise = Math.min(44.5, 29 + (rpm / 390) * 12.5 + (v / 14) * 2.5 + nose.noise);
+        } else if (v < 25.0) {
+          zone = 3;
+          zoneLabel = 'Vùng 3: Phanh điện từ & Ngắt gió (Cut-out)';
+          power = 0; // Safely cut out / dumped to brake resistor
+          brakePct = 100;
+          rpm = 12; // Very slow braked crawl
+          noise = 34 + (v - 14) * 0.4;
+        } else {
+          zone = 4;
+          zoneLabel = 'Vùng 4: Bão cấp 12 (IEC 61400-1) — Hạ trụ!';
+          power = 0;
+          brakePct = 100;
+          rpm = 0; // Fully locked 0 RPM
+          noise = 40 + (v - 25) * 0.5;
+        }
+
+        return { D, ratedW, cpBase, power, rpm, brakePct, noise, thrust, zone, zoneLabel };
+      }
+
+      // =====================================================================
+      // 3. THREE.JS 3D ENGINE (WITH REALISTIC SCALE + TILT-DOWN POLE ANIMATION)
+      // =====================================================================
+      let scene, camera, renderer, polePivotGroup, yawGroup, rotorGroup, noseGroup, bladeMat, ledRingMat;
+      let airflowGroup, flowRibbons = [];
+      let camTheta = 0.58, camPhi = 1.28, camRadius = 3.3;
+      let targetTheta = 0.58, targetPhi = 1.28, targetRadius = 3.3;
+      let currentScale3D = 1.0, targetScale3D = 1.0;
+      let isDragging3D = false, lastX = 0, lastY = 0;
+
+      function createSpiralBladeGeo(bladeAngleDeg) {
+        const uSeg = 44, vSeg = 22;
+        const angRad = bladeAngleDeg * Math.PI / 180;
+        const maxR = 0.48 + Math.sin(angRad) * 0.44;
+        const lenZ = 1.44;
+        const positions = [], indices = [];
+
+        for (let iu = 0; iu <= uSeg; iu++) {
+          const u = iu / uSeg;
+          const zBase = lenZ * 0.5 - u * lenZ;
+          const rOuter = 0.08 + Math.pow(u, 0.85) * maxR;
+          const twist = u * Math.PI * 2 * 0.62;
+          for (let iv = 0; iv <= vSeg; iv++) {
+            const v = iv / vSeg;
+            const r = 0.055 + v * (rOuter - 0.055);
+            const cup = Math.sin(v * Math.PI) * 0.072 * u;
+            const theta = twist + v * 0.14;
+            positions.push(r * Math.cos(theta), r * Math.sin(theta), zBase + v * 0.1 * u + cup);
+          }
+        }
+        const stride = vSeg + 1;
+        for (let iu = 0; iu < uSeg; iu++) {
+          for (let iv = 0; iv < vSeg; iv++) {
+            const a = iu * stride + iv, b = (iu + 1) * stride + iv;
+            const c = (iu + 1) * stride + (iv + 1), d = iu * stride + (iv + 1);
+            indices.push(a, b, d, b, c, d);
+          }
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geo.setIndex(indices);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      function rebuildBlades3D() {
+        if (!rotorGroup) return;
+        while (rotorGroup.children.length > 0) {
+          const o = rotorGroup.children[0];
+          if (o.geometry) o.geometry.dispose();
+          rotorGroup.remove(o);
+        }
+        const geo = createSpiralBladeGeo(STATE.bladeAngle);
+        for (let i = 0; i < 3; i++) {
+          const mesh = new THREE.Mesh(geo, bladeMat);
+          mesh.rotation.z = (i * Math.PI * 2) / 3;
+          rotorGroup.add(mesh);
+        }
+        const hub = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.062, 0.072, 1.52, 22).rotateX(Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.28 })
+        );
+        rotorGroup.add(hub);
+      }
+
+      function rebuildNose3D() {
+        if (!noseGroup) return;
+        while (noseGroup.children.length > 0) {
+          const o = noseGroup.children[0];
+          if (o.geometry) o.geometry.dispose();
+          noseGroup.remove(o);
+        }
+        let geo, zPos = 1.02;
+        if (STATE.noseType === 'aero') {
+          geo = new THREE.ConeGeometry(0.13, 0.54, 30).rotateX(Math.PI / 2); zPos = 1.12;
+        } else if (STATE.noseType === 'blunt') {
+          geo = new THREE.SphereGeometry(0.13, 22, 16); zPos = 0.89;
+        } else {
+          geo = new THREE.ConeGeometry(0.13, 0.34, 30).rotateX(Math.PI / 2); zPos = 1.02;
+        }
+        const mesh = new THREE.Mesh(geo, bladeMat);
+        mesh.position.z = zPos;
+        noseGroup.add(mesh);
+      }
+
+      function initThreeJS() {
+        const canvas = document.getElementById('canvas3D');
+        const wrap = document.getElementById('wrap3D');
+        if (!canvas || !wrap || typeof THREE === 'undefined') return;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 45);
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+
+        // Studio Eco-Tech Lighting
+        scene.add(new THREE.AmbientLight(0xdbf4ff, 0.68));
+        scene.add(new THREE.HemisphereLight(0xd1fae5, 0x0b1f33, 0.58));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.18);
+        keyLight.position.set(3.8, 4.8, 4.2);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0x34d399, 0.72);
+        rimLight.position.set(-4.0, 2.2, -3.6);
+        scene.add(rimLight);
+
+        // Concrete Foundation Base + Ground Grid
+        const groundGrid = new THREE.GridHelper(6, 12, 0x10b981, 0x1e3a5f);
+        groundGrid.position.y = -1.65;
+        groundGrid.material.opacity = 0.25;
+        groundGrid.material.transparent = true;
+        scene.add(groundGrid);
+
+        const basePedestal = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.38, 0.22, 24),
+          new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.75, metalness: 0.15 })
+        );
+        basePedestal.position.set(0, -1.54, 0);
+        scene.add(basePedestal);
+
+        // Human height reference silhouette (1.7m scale indicator at side)
+        const refMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.24 });
+        const refPost = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.7, 10), refMat);
+        refPost.position.set(-1.55, -0.8, -0.3);
+        scene.add(refPost);
+        const refHead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), refMat);
+        refHead.position.set(-1.55, 0.1, -0.3);
+        scene.add(refHead);
+
+        // Tilt-down Hinge Pivot Group (pivots at y = -1.38!)
+        polePivotGroup = new THREE.Group();
+        polePivotGroup.position.set(0, -1.38, 0);
+        scene.add(polePivotGroup);
+
+        // Hinge Pin (Amber Highlight)
+        const hingePin = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.06, 0.26, 18).rotateZ(Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.5, roughness: 0.3 })
+        );
+        polePivotGroup.add(hingePin);
+
+        // Anti-corrosion Steel Mast
+        const mastMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.75, roughness: 0.26 });
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 1.38, 24), mastMat);
+        mast.position.set(0, 0.69, 0);
+        polePivotGroup.add(mast);
+
+        // Turbine Head Group (scales with AWM-750D vs AWM-1500D)
+        yawGroup = new THREE.Group();
+        yawGroup.position.set(0, 1.44, 0);
+        polePivotGroup.add(yawGroup);
+
+        // Passive-Yaw Collar
+        const collar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.085, 0.085, 0.12, 24),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.4, roughness: 0.25 })
+        );
+        collar.position.set(0, 0, 0);
+        yawGroup.add(collar);
+
+        // U-Frame
+        const frameCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0.85, 0.88),
+          new THREE.Vector3(0, 0.32, 0.84),
+          new THREE.Vector3(0, 0.02, 0.42),
+          new THREE.Vector3(0, 0.0, 0.0),
+          new THREE.Vector3(0, 0.02, -0.42),
+          new THREE.Vector3(0, 0.32, -0.84),
+          new THREE.Vector3(0, 0.85, -0.88)
+        ]);
+        const frameTube = new THREE.Mesh(
+          new THREE.TubeGeometry(frameCurve, 44, 0.042, 16, false),
+          new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.26 })
+        );
+        yawGroup.add(frameTube);
+
+        // PMG Generator + Brake LED Ring
+        const pmg = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.155, 0.155, 0.3, 26).rotateX(Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.3 })
+        );
+        pmg.position.set(0, 0.85, -0.9);
+        yawGroup.add(pmg);
+
+        ledRingMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.75, roughness: 0.2 });
+        const ledRing = new THREE.Mesh(new THREE.TorusGeometry(0.162, 0.015, 12, 30), ledRingMat);
+        ledRing.position.set(0, 0.85, -0.75);
+        yawGroup.add(ledRing);
+
+        // Composite Blade Material
+        bladeMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(STATE.bladeColor),
+          roughness: 0.28,
+          metalness: 0.06,
+          side: THREE.DoubleSide,
+          transparent: false,
+          opacity: 1.0
+        });
+
+        rotorGroup = new THREE.Group();
+        rotorGroup.position.set(0, 0.85, 0);
+        yawGroup.add(rotorGroup);
+        rebuildBlades3D();
+
+        noseGroup = new THREE.Group();
+        noseGroup.position.set(0, 0.85, 0);
+        yawGroup.add(noseGroup);
+        rebuildNose3D();
+
+        // 22 Airflow Streamlines
+        airflowGroup = new THREE.Group();
+        scene.add(airflowGroup);
+        for (let i = 0; i < 22; i++) {
+          const posArr = new Float32Array(10 * 3);
+          const colArr = new Float32Array(10 * 3);
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+          const mat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.75 });
+          const line = new THREE.Line(geo, mat);
+          airflowGroup.add(line);
+          flowRibbons.push({
+            geo, mat,
+            z: -1.8 + (i / 22) * 4.0,
+            channel: i % 3,
+            rNorm: 0.22 + ((i * 41) % 100) / 145,
+            speedMod: 0.85 + (i % 4) * 0.09
+          });
+        }
+
+        // Orbit & Wheel controls
+        wrap.addEventListener('pointerdown', (e) => {
+          if (!STATE.drag3DEnabled) return;
+          isDragging3D = true; lastX = e.clientX; lastY = e.clientY;
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!isDragging3D) return;
+          targetTheta -= (e.clientX - lastX) * 0.008;
+          targetPhi = Math.max(0.4, Math.min(2.2, targetPhi - (e.clientY - lastY) * 0.008));
+          lastX = e.clientX; lastY = e.clientY;
+        });
+        window.addEventListener('pointerup', () => { isDragging3D = false; });
+        wrap.addEventListener('wheel', (e) => {
+          if (!STATE.drag3DEnabled) return;
+          e.preventDefault();
+          setZoomTarget(targetRadius + e.deltaY * 0.002);
+        }, { passive: false });
+      }
+
+      function setZoomTarget(r) {
+        targetRadius = Math.max(1.2, Math.min(5.4, r));
+        const sl = document.getElementById('sliderZoom');
+        if (sl) sl.value = targetRadius.toFixed(2);
+        const lb = document.getElementById('valZoomDist');
+        if (lb) lb.textContent = targetRadius.toFixed(2) + ' m';
+      }
+
+      function updateThreeJS(dt) {
+        if (!renderer || !scene || !camera) return;
+        const wrap = document.getElementById('wrap3D');
+        if (!wrap || wrap.clientWidth === 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (renderer.domElement.width !== Math.floor(wrap.clientWidth * dpr)) {
+          camera.aspect = wrap.clientWidth / Math.max(1, wrap.clientHeight);
+          camera.updateProjectionMatrix();
+          renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+        }
+
+        camTheta += (targetTheta - camTheta) * 0.12;
+        camPhi += (targetPhi - camPhi) * 0.12;
+        camRadius += (targetRadius - camRadius) * 0.12;
+
+        camera.position.set(
+          camRadius * Math.sin(camPhi) * Math.sin(camTheta),
+          0.32 + camRadius * Math.cos(camPhi),
+          camRadius * Math.sin(camPhi) * Math.cos(camTheta)
+        );
+        camera.lookAt(0, 0.25, 0);
+
+        // Smooth scale between AWM-750D and AWM-1500D
+        currentScale3D += (targetScale3D - currentScale3D) * 0.12;
+        yawGroup.scale.setScalar(currentScale3D);
+
+        // Smooth Tilt-down Pole Animation (0 -> 82 deg)
+        STATE.tiltAngleTarget = STATE.poleTilted ? (82 * Math.PI / 180) : 0;
+        STATE.tiltAngleCur += (STATE.tiltAngleTarget - STATE.tiltAngleCur) * 0.08;
+        polePivotGroup.rotation.z = -STATE.tiltAngleCur;
+
+        rotorGroup.rotation.z = STATE.rotorAngle;
+
+        const t = STATE.telemetry;
+        if (t.zone === 4 || STATE.poleTilted) {
+          ledRingMat.color.setHex(0xef4444); ledRingMat.emissive.setHex(0xef4444);
+        } else if (t.zone === 3) {
+          ledRingMat.color.setHex(0xf59e0b); ledRingMat.emissive.setHex(0xf59e0b);
+        } else if (t.zone === 2) {
+          ledRingMat.color.setHex(0x10b981); ledRingMat.emissive.setHex(0x10b981);
+        } else {
+          ledRingMat.color.setHex(0x64748b); ledRingMat.emissive.setHex(0x475569);
+        }
+
+        // Update 3D Airflow Ribbons
+        airflowGroup.visible = !STATE.poleTilted && STATE.windSpeed > 0.3;
+        if (airflowGroup.visible) {
+          const flowSpeed = Math.max(0.55, STATE.windSpeed * 0.28);
+          const centerY = 0.06 + 0.85 * currentScale3D;
+          const maxR = (0.48 + Math.sin(STATE.bladeAngle * Math.PI / 180) * 0.44) * currentScale3D;
+
+          for (let i = 0; i < flowRibbons.length; i++) {
+            const rb = flowRibbons[i];
+            rb.z -= flowSpeed * rb.speedMod * dt;
+            if (rb.z < -1.8) rb.z = 2.2;
+            const pos = rb.geo.attributes.position.array;
+            const col = rb.geo.attributes.color.array;
+
+            for (let s = 0; s < 10; s++) {
+              const z = rb.z + s * 0.085;
+              const baseA = (rb.channel * Math.PI * 2) / 3 + STATE.rotorAngle;
+              let r = (0.14 + rb.rNorm * 0.5) * currentScale3D;
+              let a = baseA + 0.25;
+              let cr = 0.82, cg = 0.96, cb = 1.0;
+
+              if (z <= 0.72 * currentScale3D && z >= -0.72 * currentScale3D) {
+                const u = (0.72 * currentScale3D - z) / (1.44 * currentScale3D);
+                r = (0.12 + Math.pow(u, 0.85) * 0.88) * maxR * (0.38 + rb.rNorm * 0.62);
+                a = baseA + 0.5 + u * Math.PI * 2 * 0.62;
+                if (u < 0.5) { cr = 0.98; cg = 0.55; cb = 0.14; } // +P Orange
+                else { cr = 0.13; cg = 0.85; cb = 0.92; } // -P Cyan
+              } else if (z < -0.72 * currentScale3D) {
+                const wU = (-0.72 * currentScale3D - z) / 1.4;
+                r = maxR * (0.45 + rb.rNorm * 0.55) * (1 + wU * 0.22);
+                a = baseA + 0.5 + Math.PI * 2 * 0.62 + wU * 0.9;
+                cr = 0.2; cg = 0.83; cb = 0.6; // Emerald wake
+              }
+              pos[s * 3] = r * Math.cos(a);
+              pos[s * 3 + 1] = centerY + r * Math.sin(a);
+              pos[s * 3 + 2] = z;
+              col[s * 3] = cr; col[s * 3 + 1] = cg; col[s * 3 + 2] = cb;
+            }
+            rb.geo.attributes.position.needsUpdate = true;
+            rb.geo.attributes.color.needsUpdate = true;
+          }
+        }
+        renderer.render(scene, camera);
+      }
+
+      // =====================================================================
+      // 4. SCROLL-DRIVEN WIND & FLOATING LEAVES ANIMATION
+      // =====================================================================
+      const windCanvas = document.getElementById('windScrollCanvas');
+      const wCtx = windCanvas ? windCanvas.getContext('2d') : null;
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+
+      const leaves = Array.from({ length: 18 }, (_, i) => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: 7 + (i % 5) * 2.4,
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 1.4,
+        vx: 0.4 + Math.random() * 0.8,
+        vy: 0.35 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        color: i % 3 === 0 ? 'rgba(16, 185, 129, 0.42)' : (i % 3 === 1 ? 'rgba(5, 150, 105, 0.32)' : 'rgba(217, 179, 114, 0.40)')
+      }));
+
+      const windGusts = Array.from({ length: 6 }, (_, i) => ({
+        x: (i / 6) * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        len: 140 + (i % 3) * 70,
+        amp: 14 + (i % 3) * 8,
+        phase: i * 1.1,
+        speed: 0.7 + (i % 3) * 0.25
+      }));
+
+      function resizeWindCanvas() {
+        if (!windCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        windCanvas.width = window.innerWidth * dpr;
+        windCanvas.height = window.innerHeight * dpr;
+        if (wCtx) wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('scroll', () => {
+        const curY = window.scrollY;
+        const delta = curY - lastScrollY;
+        lastScrollY = curY;
+        scrollVelocity = Math.max(-45, Math.min(45, scrollVelocity * 0.65 + delta * 0.42));
+
+        // Update top scroll progress bar
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (curY / docH) * 100 : 0;
+        const bar = document.getElementById('scrollProgress');
+        if (bar) bar.style.width = pct + '%';
+      }, { passive: true });
+
+      function renderWindAndLeaves(dt, now) {
+        if (!wCtx || !STATE.windFxOn) return;
+        const W = window.innerWidth, H = window.innerHeight;
+        wCtx.clearRect(0, 0, W, H);
+
+        scrollVelocity *= 0.92;
+        const gustBoost = Math.abs(scrollVelocity);
+        const dirSign = scrollVelocity >= 0 ? 1 : -1;
+
+        // Draw sweeping translucent wind ribbons when drifting/scrolling
+        for (let i = 0; i < windGusts.length; i++) {
+          const g = windGusts[i];
+          g.y += (g.speed * 22 + scrollVelocity * 1.45) * dt * 2.4;
+          g.x += Math.sin(now * 0.001 + g.phase) * 0.6 + (gustBoost * 0.08);
+          if (g.y > H + 120) { g.y = -120; g.x = Math.random() * W; }
+          if (g.y < -140) { g.y = H + 100; g.x = Math.random() * W; }
+          if (g.x > W + 100) g.x = -80;
+
+          const alpha = Math.min(0.32, 0.07 + gustBoost * 0.009);
+          wCtx.beginPath();
+          for (let s = 0; s <= 18; s++) {
+            const u = s / 18;
+            const px = g.x + Math.sin(u * Math.PI * 2 + now * 0.002 + g.phase) * g.amp + u * 28;
+            const py = g.y + u * g.len * dirSign;
+            if (s === 0) wCtx.moveTo(px, py); else wCtx.lineTo(px, py);
+          }
+          wCtx.strokeStyle = 'rgba(16, 185, 129, ' + alpha.toFixed(3) + ')';
+          wCtx.lineWidth = 1.6 + Math.min(1.6, gustBoost * 0.05);
+          wCtx.lineCap = 'round';
+          wCtx.stroke();
+        }
+
+        // Draw swirling eco leaves carried by scroll wind
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const swirl = Math.sin(now * 0.0018 + lf.phase) * (1.2 + gustBoost * 0.09);
+          lf.x += (lf.vx + swirl) * dt * 36;
+          lf.y += (lf.vy * 28 + scrollVelocity * 2.1) * dt * 2.2;
+          lf.rot += (lf.rotSpd + scrollVelocity * 0.08) * dt;
+
+          if (lf.y > H + 30) { lf.y = -25; lf.x = Math.random() * W; }
+          if (lf.y < -35) { lf.y = H + 20; lf.x = Math.random() * W; }
+          if (lf.x > W + 30) lf.x = -20;
+          if (lf.x < -30) lf.x = W + 20;
+
+          wCtx.save();
+          wCtx.translate(lf.x, lf.y);
+          wCtx.rotate(lf.rot);
+          wCtx.fillStyle = lf.color;
+          wCtx.beginPath();
+          wCtx.moveTo(-lf.size, 0);
+          wCtx.quadraticCurveTo(0, -lf.size * 0.65, lf.size, 0);
+          wCtx.quadraticCurveTo(0, lf.size * 0.65, -lf.size, 0);
+          wCtx.fill();
+          wCtx.strokeStyle = 'rgba(255,255,255,0.35)';
+          wCtx.lineWidth = 0.8;
+          wCtx.beginPath(); wCtx.moveTo(-lf.size * 0.7, 0); wCtx.lineTo(lf.size * 0.7, 0); wCtx.stroke();
+          wCtx.restore();
+        }
+      }
+
+      // =====================================================================
+      // 5. 2D CANVASES (HYBRID 24H, ARCH PREVIEW, 2D LOUPE)
+      // =====================================================================
+      function drawHybrid24Chart() {
+        const c = document.getElementById('hybrid24Chart');
+        if (!c || !c.parentElement || c.parentElement.clientWidth === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        const ctx = c.getContext('2d');
+        ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+        const pad = { l: 30, r: 12, t: 24, b: 26 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        const reg = REGIONS[STATE.region];
+
+        // Shaded Night Window (18h - 06h)
+        ctx.fillStyle = 'rgba(12, 59, 94, 0.08)';
+        ctx.fillRect(pad.l, pad.t, cw * 0.25, ch);
+        ctx.fillRect(pad.l + cw * 0.75, pad.t, cw * 0.25, ch);
+
+        // Solar curve (06h - 18h)
+        ctx.beginPath();
+        for (let hr = 0; hr <= 24; hr++) {
+          const sol = hr >= 6 && hr <= 18 ? Math.sin(((hr - 6) / 12) * Math.PI) * 0.92 : 0;
+          const x = pad.l + (hr / 24) * cw, y = pad.t + ch - sol * ch;
+          if (hr === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.8; ctx.stroke();
+
+        // Liam F1 Night Wind Assist (18h - 06h peak)
+        ctx.beginPath();
+        for (let hr = 0; hr <= 24; hr++) {
+          const wnd = (0.28 + 0.54 * Math.pow(Math.cos(((hr - 22) / 24) * Math.PI * 2) * 0.5 + 0.5, 1.35)) * (reg.vMean / 7.4);
+          const x = pad.l + (hr / 24) * cw, y = pad.t + ch - Math.min(0.9, wnd) * ch;
+          if (hr === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.8; ctx.stroke();
+
+        ctx.fillStyle = '#64748B'; ctx.font = '10px JetBrains Mono, monospace';
+        [0, 6, 12, 18, 24].forEach(hr => ctx.fillText(hr + 'h', pad.l + (hr / 24) * cw - 8, h - 7));
+        ctx.fillStyle = '#D97706'; ctx.font = 'bold 10.5px Be Vietnam Pro, sans-serif';
+        ctx.fillText('● Điện mặt trời (06h–18h)', pad.l, 14);
+        ctx.fillStyle = '#059669';
+        ctx.fillText('● Liam F1 phụ trợ đêm (18h–06h)', pad.l + 150, 14);
+      }
+
+      function drawArchPreview() {
+        const c = document.getElementById('archPreviewCanvas');
+        if (!c || !c.parentElement || c.parentElement.clientWidth === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+        c.width = w * dpr; c.height = h * dpr;
+        const ctx = c.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const lightVal = parseInt(document.getElementById('sliderLight').value, 10) || 60;
+        document.getElementById('lightLabel').textContent =
+          lightVal < 35 ? 'Ban ngày 11:00 (Solar chính)' : (lightVal < 72 ? 'Hoàng hôn 18:00 (Bắt đầu Gió đêm)' : 'Ban đêm 22:00 (Liam F1 nuôi đèn)');
+
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        if (lightVal < 35) { g.addColorStop(0, '#0EA5E9'); g.addColorStop(1, '#E0F2FE'); }
+        else if (lightVal < 72) { g.addColorStop(0, '#0C3B5E'); g.addColorStop(0.62, '#0F766E'); g.addColorStop(1, '#FDE68A'); }
+        else { g.addColorStop(0, '#061420'); g.addColorStop(1, '#0F304D'); }
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        // Ground / Sea
+        ctx.fillStyle = STATE.archBg === 'farm' ? '#14532D' : '#0B3B49';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+        // Homestay Building (Left)
+        const bx = w * 0.09, by = h * 0.54;
+        if (STATE.archBg === 'bungalow') {
+          ctx.fillStyle = '#78563A'; ctx.fillRect(bx, by + 16, 112, 42);
+          ctx.fillStyle = '#B47B46';
+          ctx.beginPath(); ctx.moveTo(bx - 12, by + 18); ctx.lineTo(bx + 56, by - 20); ctx.lineTo(bx + 124, by + 18); ctx.closePath(); ctx.fill();
+          // Solar panel on roof
+          ctx.fillStyle = '#1E3A8A'; ctx.fillRect(bx + 26, by - 4, 42, 12);
+        } else if (STATE.archBg === 'villa') {
+          ctx.fillStyle = '#E2E8F0'; ctx.fillRect(bx, by + 4, 126, 54);
+          ctx.fillStyle = '#0F304D'; ctx.fillRect(bx - 6, by, 138, 7);
+        } else {
+          ctx.fillStyle = '#166534';
+          for (let i = 0; i < 4; i++) {
+            const tx = bx + i * 30;
+            ctx.beginPath(); ctx.moveTo(tx, by + 56); ctx.lineTo(tx + 14, by - 8); ctx.lineTo(tx + 28, by + 56); ctx.closePath(); ctx.fill();
+          }
+        }
+        // Warm garden lights at dusk/night
+        if (lightVal >= 45) {
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
+          ctx.fillRect(bx + 18, by + 28, 26, 20);
+          ctx.fillRect(bx + 64, by + 28, 26, 20);
+          // Pathway LEDs powered by Liam F1
+          for (let p = 0; p < 3; p++) {
+            ctx.beginPath(); ctx.arc(w * 0.44 + p * 34, h * 0.78, 4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        // Independent Steel Pole with Concrete Base (Right - NEVER on roof!)
+        const tx = w * 0.74, ty = h * 0.42;
+        ctx.fillStyle = '#64748B'; ctx.fillRect(tx - 16, h * 0.78, 32, 9);
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(tx, h * 0.78); ctx.lineTo(tx, ty + 18); ctx.stroke();
+        ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(tx, h * 0.72, 3.5, 0, Math.PI * 2); ctx.fill(); // Hinge pin
+
+        // Liam F1 Blades in selected Resort Color
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.arc(tx, ty, 22, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.fillStyle = STATE.bladeColor;
+        for (let b = 0; b < 3; b++) {
+          const a = (b * Math.PI * 2) / 3 + STATE.rotorAngle * 0.25;
+          ctx.beginPath(); ctx.ellipse(tx + Math.cos(a) * 11, ty + Math.sin(a) * 9, 17, 8, a, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 10.5px JetBrains Mono, monospace';
+        ctx.fillText('Trụ thép độc lập • Màu: ' + STATE.bladeColorName, 12, h - 10);
+      }
+
+      function render2DCanvas() {
+        const canvas = document.getElementById('canvas2D');
+        if (!canvas || !canvas.parentElement || canvas.parentElement.clientWidth === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight;
+        if (canvas.width !== Math.floor(w * dpr)) { canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr); }
+        const ctx = canvas.getContext('2d');
+        ctx.save(); ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#061523'; ctx.fillRect(0, 0, w, h);
+
+        if (STATE.tab2D === 'loupe') {
+          const cx = w * 0.5, cy = h * 0.52, sc = Math.min(w, h) / 280;
+          const gapShift = (STATE.bladeAngle - 60) * 1.05 * sc;
+
+          const gPush = ctx.createRadialGradient(cx + 12 * sc, cy + 38 * sc, 4, cx + 12 * sc, cy + 38 * sc, 56 * sc);
+          gPush.addColorStop(0, 'rgba(249,115,22,0.52)'); gPush.addColorStop(1, 'rgba(249,115,22,0)');
+          ctx.fillStyle = gPush; ctx.beginPath(); ctx.arc(cx + 12 * sc, cy + 38 * sc, 56 * sc, 0, Math.PI * 2); ctx.fill();
+
+          const gPull = ctx.createRadialGradient(cx + 8 * sc, cy - 54 * sc, 4, cx + 8 * sc, cy - 54 * sc, 50 * sc);
+          gPull.addColorStop(0, 'rgba(34,211,238,0.45)'); gPull.addColorStop(1, 'rgba(34,211,238,0)');
+          ctx.fillStyle = gPull; ctx.beginPath(); ctx.arc(cx + 8 * sc, cy - 54 * sc, 50 * sc, 0, Math.PI * 2); ctx.fill();
+
+          [-44 * sc, 36 * sc].forEach(yOff => {
+            ctx.beginPath();
+            ctx.moveTo(cx - 90 * sc, cy + yOff - 14 * sc);
+            ctx.quadraticCurveTo(cx - 8 * sc, cy + yOff + 4 * sc, cx + 92 * sc, cy + yOff + 52 * sc + gapShift);
+            ctx.strokeStyle = STATE.bladeColor; ctx.lineWidth = 7.5 * sc; ctx.lineCap = 'round'; ctx.stroke();
+          });
+
+          for (let i = 0; i < 7; i++) {
+            const u = (STATE.flowClock * 0.55 + i / 7) % 1;
+            const lane = (i % 2 === 0 ? -9 : 11) * sc;
+            const px = (cx - 132 * sc) + u * (264 * sc);
+            const bend = u > 0.25 ? Math.pow((u - 0.25) / 0.75, 1.5) * (48 * sc + gapShift) : 0;
+            const py = cy - 5 * sc + lane + bend;
+            ctx.strokeStyle = u < 0.28 ? '#E0F2FE' : (u < 0.65 ? '#F97316' : '#22D3EE');
+            ctx.lineWidth = 2.5 * sc;
+            ctx.beginPath(); ctx.moveTo(px - 20 * sc, py - (u > 0.3 ? 7 * sc : 0)); ctx.lineTo(px, py); ctx.stroke();
+            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(px, py, 3 * sc, 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.fillStyle = '#F97316'; ctx.font = 'bold 11px Be Vietnam Pro, sans-serif';
+          ctx.fillText('+P Lực Đẩy (Mặt lõm)', cx + 26 * sc, cy + 48 * sc);
+          ctx.fillStyle = '#22D3EE';
+          ctx.fillText('-P Lực Hút (Lưng cánh)', cx + 24 * sc, cy - 56 * sc);
+          ctx.fillStyle = '#9ED3E8';
+          ctx.fillText(STATE.telemetry.zone >= 3 ? '🔒 Phanh điện từ đang hãm tốc' : 'Kính lúp khe cánh xoắn (Góc ' + STATE.bladeAngle + '°)', 12, 20);
+        } else {
+          const cx = w * 0.5, cy = h * 0.52, maxR = Math.min(w, h) * 0.36;
+          for (let b = 0; b < 3; b++) {
+            const baseA = STATE.rotorAngle + (b * Math.PI * 2) / 3;
+            ctx.beginPath();
+            for (let s = 0; s <= 24; s++) {
+              const u = s / 24, r = 8 + u * (maxR - 8), a = baseA + u * 2.1;
+              if (s === 0) ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+              else ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            }
+            ctx.strokeStyle = STATE.bladeColor; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.stroke();
+          }
+          ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#9ED3E8'; ctx.font = 'bold 11px Be Vietnam Pro, sans-serif';
+          ctx.fillText('Mặt chính diện 3 cánh xoắn ốc 120°', 12, 20);
+        }
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 6. WEB AUDIO API SOUND LAB (<45 dB COMPARISON)
+      // =====================================================================
+      let audioCtx = null, analyser = null, masterGain = null, pinkBuf = null, brownBuf = null;
+      let activeSound = null, activeNodes = [], masterVol = 0.85;
+
+      function ensureAudioContext() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(masterVol, audioCtx.currentTime);
+          masterGain.connect(analyser); analyser.connect(audioCtx.destination);
+
+          const len = audioCtx.sampleRate * 3;
+          pinkBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const pd = pinkBuf.getChannelData(0);
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+            b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+            b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            pd[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.14;
+            b6 = w * 0.115926;
+          }
+          brownBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const bd = brownBuf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random()*2-1)) / 1.02; bd[i] = last * 3.5; }
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      window.playTestChime = function () {
+        const ctx = ensureAudioContext(); if (!ctx) return;
+        const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
+        g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.32, now + 0.03); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(g); g.connect(masterGain); osc.start(now); osc.stop(now + 0.34);
+      };
+
+      function cleanupAudio() {
+        activeNodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} try { if (n.disconnect) n.disconnect(); } catch (e) {} });
+        activeNodes = [];
+      }
+
+      window.stopSound = function () {
+        cleanupAudio(); activeSound = null;
+        ['liam', 'waves', 'ac', 'hawt'].forEach(k => document.getElementById('snd_' + k).classList.remove('playing'));
+        document.getElementById('audioDbBadge').textContent = 'Đang tắt tiếng';
+      };
+
+      window.toggleSound = function (mode) {
+        if (activeSound === mode) { window.stopSound(); return; }
+        const ctx = ensureAudioContext(); if (!ctx) return;
+        cleanupAudio(); activeSound = mode;
+        ANALYTICS.audioTested = true; saveAnalytics();
+        ['liam', 'waves', 'ac', 'hawt'].forEach(k => document.getElementById('snd_' + k).classList.toggle('playing', k === mode));
+
+        const labels = { liam: 'Liam F1 (~42 dB)', waves: 'Sóng biển đêm (~50 dB)', ac: 'Điều hòa ngủ (~40 dB)', hawt: 'Tuabin 3 cánh (~63 dB)' };
+        document.getElementById('audioDbBadge').textContent = 'Đang phát: ' + labels[mode];
+
+        const now = ctx.currentTime, sceneGain = ctx.createGain();
+        sceneGain.gain.setValueAtTime(0.001, now); sceneGain.connect(masterGain); activeNodes.push(sceneGain);
+
+        if (mode === 'liam') {
+          const src = ctx.createBufferSource(); src.buffer = pinkBuf; src.loop = true;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 310;
+          src.connect(lp); lp.connect(sceneGain);
+          sceneGain.gain.linearRampToValueAtTime(0.42, now + 0.18); src.start(now); activeNodes.push(src, lp);
+        } else if (mode === 'waves') {
+          const src = ctx.createBufferSource(); src.buffer = pinkBuf; src.loop = true;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650;
+          const lfo = ctx.createOscillator(); lfo.frequency.value = 1 / 4.5;
+          const lfoG = ctx.createGain(); lfoG.gain.value = 460;
+          lfo.connect(lfoG); lfoG.connect(lp.frequency);
+          src.connect(lp); lp.connect(sceneGain);
+          sceneGain.gain.linearRampToValueAtTime(0.68, now + 0.22); src.start(now); lfo.start(now); activeNodes.push(src, lp, lfo, lfoG);
+        } else if (mode === 'ac') {
+          const src = ctx.createBufferSource(); src.buffer = brownBuf; src.loop = true;
+          const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 360;
+          src.connect(lp); lp.connect(sceneGain);
+          sceneGain.gain.linearRampToValueAtTime(0.32, now + 0.18); src.start(now); activeNodes.push(src, lp);
+        } else {
+          const src = ctx.createBufferSource(); src.buffer = pinkBuf; src.loop = true;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 480; bp.Q.value = 1.2;
+          const mod = ctx.createGain(); mod.gain.value = 0.7;
+          const lfo = ctx.createOscillator(); lfo.frequency.value = 1.65;
+          const lfoG = ctx.createGain(); lfoG.gain.value = 0.48;
+          lfo.connect(lfoG); lfoG.connect(mod.gain);
+          src.connect(bp); bp.connect(mod); mod.connect(sceneGain);
+          sceneGain.gain.linearRampToValueAtTime(1.0, now + 0.15); src.start(now); lfo.start(now); activeNodes.push(src, bp, mod, lfo, lfoG);
+        }
+      };
+
+      window.updateAudioVolume = function () {
+        const v = parseInt(document.getElementById('sliderVol').value, 10) || 0;
+        masterVol = v / 100;
+        document.getElementById('volText').textContent = v + '%';
+        if (masterGain && audioCtx) masterGain.gain.linearRampToValueAtTime(masterVol, audioCtx.currentTime + 0.06);
+      };
+
+      function drawAudioVisual() {
+        const c = document.getElementById('audioWaveCanvas');
+        if (!c || !c.parentElement || c.parentElement.clientWidth === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = c.parentElement.clientWidth, h = c.parentElement.clientHeight;
+        if (c.width !== Math.floor(w * dpr)) { c.width = Math.floor(w * dpr); c.height = Math.floor(h * dpr); }
+        const ctx = c.getContext('2d');
+        ctx.save(); ctx.scale(dpr, dpr);
+        ctx.fillStyle = '#061523'; ctx.fillRect(0, 0, w, h);
+
+        const meter = document.getElementById('liveDbMeter');
+        if (analyser && activeSound) {
+          const freq = new Uint8Array(analyser.frequencyBinCount);
+          const time = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(freq); analyser.getByteTimeDomainData(time);
+          const barW = w / 44;
+          for (let i = 0; i < 44; i++) {
+            const bh = (freq[i] / 255) * (h * 0.72);
+            ctx.fillStyle = activeSound === 'hawt' ? 'rgba(249,115,22,0.45)' : 'rgba(16,185,129,0.4)';
+            ctx.fillRect(i * barW, h - bh, barW - 2, bh);
+          }
+          ctx.beginPath();
+          for (let i = 0; i < time.length; i++) {
+            const x = (i / (time.length - 1)) * w;
+            const y = h * 0.5 + ((time[i] - 128) / 128) * (h * 0.42);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = activeSound === 'hawt' ? '#F97316' : '#34D399';
+          ctx.lineWidth = 2; ctx.stroke();
+          const baseDb = { liam: 42, waves: 50, ac: 40, hawt: 63 }[activeSound] || 42;
+          if (meter) meter.textContent = (baseDb + (Math.random() - 0.5) * 1.4).toFixed(1) + ' dB(A)';
+        } else {
+          ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(0, h * 0.5); ctx.lineTo(w, h * 0.5); ctx.stroke();
+          if (meter) meter.textContent = '-- dB(A)';
+        }
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // 7. UI UPDATE, APPLIANCE CONVERTER, GLOSSARY & ANALYTICS
+      // =====================================================================
+      const STEPS = {
+        1: { title: '1. Gió lướt sâu dọc 3 khe xoắn 120°', text: 'Khác với cánh quạt 3 cánh chém gió phẳng tạo tiếng rít, Liam F1 dẫn luồng gió trượt êm dọc chiều sâu 3 rãnh xoắn ốc như vỏ ốc anh vũ.' },
+        2: { title: '2. Lực kép Đẩy (+P) & Hút (-P)', text: 'Luồng khí tạo áp suất dương (+P) đẩy mặt lõm và vùng áp suất âm (-P) hút lưng cánh, giúp rotor tự khởi động từ gió nhẹ 2,5–3 m/s.' },
+        3: { title: '3. Tự xoay đón gió (Passive Yaw)', text: 'Hình dạng phễu giúp toàn bộ đầu tua-bin tự xoay hướng mũi thẳng vào chiều gió mà không cần động cơ xoay, giảm hỏng hóc vùng biển.' },
+        4: { title: '4. Phanh điện từ 14 m/s & Trụ khớp gập', text: 'Từ 14 m/s phanh điện từ kích hoạt ngắt phát điện an toàn. Trước bão cấp 12 (35 m/s), 2 người có thể hạ trụ khớp gập trong 15 phút.' }
+      };
+
+      const GLOSSARY = [
+        { t: 'AWM-750D / AWM-1500D', d: 'Hai phiên bản thương mại dòng tua-bin xoắn ốc: 750D (100W, Ø750mm, 60kg) và 1500D (550W, Ø1500mm, 280kg).' },
+        { t: 'Giới hạn Betz (59,3%)', d: 'Định luật vật lý chỉ ra không tua-bin gió nào thu được quá 59,3% động năng gió; thực tế ASWT đạt ~24–30%.' },
+        { t: 'Cut-in (2,5 m/s)', d: 'Ngưỡng gió tối thiểu để rotor bắt đầu quay; phát điện thực dụng từ 3 m/s.' },
+        { t: 'Cut-out & Phanh điện từ (14 m/s)', d: 'Ngưỡng tự động ngắt phát điện và kích hoạt phanh xả tải để chống quá tốc.' },
+        { t: 'IEC 61400-1 (35 m/s)', d: 'Tiêu chuẩn quốc tế về giới hạn chịu gió bão cấp 12 (~126 km/h) cho tua-bin gió.' },
+        { t: 'Trụ thép khớp gập (Tilt-down)', d: 'Trụ thép độc lập có bản lề chân trụ, cho phép hạ máy xuống đất trong 15 phút trước bão lớn.' },
+        { t: 'Hệ Hybrid (Solar + Wind)', d: 'Kết hợp điện mặt trời ban ngày (06h–18h) và Liam F1 phụ trợ ban đêm (18h–06h) cùng pin lưu trữ.' },
+        { t: 'Độ ồn < 45 dB(A)', d: 'Mức âm thanh êm như tiếng thì thầm/thư viện, thấp hơn tiếng sóng biển đêm (~50 dB).' }
+      ];
+
+      const STORAGE_KEY = 'liam_f1_nhom6_ecotech_v2';
+      let ANALYTICS = { maxWind: 7.0, audioTested: false, tiltTested: false, feedbacks: [{ rating: 5 }, { rating: 5 }] };
+
+      function loadAnalytics() {
+        try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) ANALYTICS = Object.assign(ANALYTICS, JSON.parse(raw)); } catch (e) {}
+      }
+      function saveAnalytics() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ANALYTICS)); } catch (e) {}
+        const fbs = ANALYTICS.feedbacks || [];
+        const avg = fbs.length ? (fbs.reduce((s, f) => s + (f.rating || 5), 0) / fbs.length).toFixed(1) : '0.0';
+        document.getElementById('dtAvgScore').textContent = avg;
+        document.getElementById('dtMaxWind').textContent = ANALYTICS.maxWind.toFixed(1) + ' m/s';
+        document.getElementById('dtFbCount').textContent = fbs.length;
+        document.getElementById('dtAudioStat').textContent = ANALYTICS.audioTested ? 'Đã nghe thử' : 'Chưa thử';
+        document.getElementById('dtTiltStat').textContent = ANALYTICS.tiltTested ? 'Đã thử hạ trụ' : 'Chưa thử';
+      }
+
+      function updateAll() {
+        const m = MODELS[STATE.modelKey];
+        const t = computePhysics();
+        STATE.telemetry = t;
+
+        // Specs panel
+        document.getElementById('specHeading').textContent = m.heading;
+        document.getElementById('specRated').textContent = t.ratedW + ' W';
+        document.getElementById('specDimWeight').textContent = Math.round(t.D * 1000).toLocaleString('vi-VN') + ' mm • ' + m.weightKg + ' kg';
+        document.getElementById('specPriceUsd').textContent = m.priceUsd;
+        document.getElementById('specPriceVnd').textContent = m.priceVnd;
+        document.getElementById('specBetzBadge').textContent = 'Cp thực: ' + t.cpBase.toFixed(2) + ' (Betz ≤ 0.593)';
+
+        // 3D HUD
+        document.getElementById('hudModelName').textContent = m.name + ' (Ø' + t.D.toFixed(2) + 'm)';
+        document.getElementById('hudWind').textContent = STATE.windSpeed.toFixed(1);
+        document.getElementById('hudRpm').textContent = Math.round(t.rpm);
+        document.getElementById('hudBrake').textContent = t.brakePct + '%';
+        document.getElementById('hudPoleState').textContent = STATE.poleTilted ? 'Đã hạ khớp gập (An toàn)' : 'Đang dựng đứng';
+        document.getElementById('hudPoleState').style.color = STATE.poleTilted ? '#FCD34D' : '#6EE7B7';
+
+        const zb = document.getElementById('hudZoneBadge');
+        zb.textContent = t.zoneLabel;
+        if (t.zone === 4) { zb.style.background = 'rgba(239,68,68,0.28)'; zb.style.color = '#FECACA'; zb.style.border = '1px solid rgba(248,113,113,0.6)'; }
+        else if (t.zone === 3) { zb.style.background = 'rgba(245,158,11,0.25)'; zb.style.color = '#FDE68A'; zb.style.border = '1px solid rgba(251,191,36,0.6)'; }
+        else if (t.zone === 2) { zb.style.background = 'rgba(16,185,129,0.22)'; zb.style.color = '#6EE7B7'; zb.style.border = '1px solid rgba(52,211,153,0.5)'; }
+        else { zb.style.background = 'rgba(100,116,139,0.28)'; zb.style.color = '#E2E8F0'; zb.style.border = '1px solid rgba(148,163,184,0.4)'; }
+
+        // Power & Noise Outputs
+        document.getElementById('outPower').textContent = Math.round(t.power);
+        document.getElementById('outNoise').textContent = Math.round(t.noise);
+        document.getElementById('outThrust').textContent = Math.round(t.thrust);
+
+        // Real Homestay Appliance Conversion (Honest Allocation!)
+        const p = Math.round(t.power);
+        const appStatus = document.getElementById('applianceStatus');
+        const setApp = (id, on, txt) => {
+          document.getElementById(id).classList.toggle('powered', on);
+          document.getElementById(id + '_txt').textContent = txt;
+        };
+
+        if (p < 10) {
+          appStatus.textContent = STATE.poleTilted ? 'Trụ đang hạ an toàn' : (t.zone >= 3 ? 'Đang phanh Cut-out (0W)' : 'Chưa đủ gió phát điện');
+          setApp('app_path', false, '0 bóng (Chờ gió)');
+          setApp('app_garden', false, '0 đèn (Chờ gió)');
+          setApp('app_wifi', false, 'Dùng pin lưu trữ');
+          setApp('app_charge', false, '0 thiết bị');
+        } else {
+          appStatus.textContent = 'Đang cấp tải phụ trợ (' + p + 'W)';
+          // Allocate real watts conservatively: Wi-Fi (15W), Path LEDs (10W each), Garden (15W each), Charger (20W each)
+          const wifiOn = p >= 15;
+          let rem = wifiOn ? p - 15 : p;
+          const pathCount = Math.min(12, Math.floor((rem * 0.4) / 10));
+          rem = Math.max(0, rem - pathCount * 10);
+          const gardenCount = Math.min(10, Math.floor((rem * 0.5) / 15));
+          rem = Math.max(0, rem - gardenCount * 15);
+          const chargeCount = Math.min(8, Math.floor(rem / 20));
+
+          setApp('app_wifi', wifiOn, wifiOn ? '1 bộ Wi-Fi (15W)' : 'Cần ≥ 15W');
+          setApp('app_path', pathCount > 0, pathCount > 0 ? '~' + pathCount + ' bóng LED (10W)' : 'Cần thêm gió');
+          setApp('app_garden', gardenCount > 0, gardenCount > 0 ? '~' + gardenCount + ' đèn vườn (15W)' : 'Cần thêm gió');
+          setApp('app_charge', chargeCount > 0, chargeCount > 0 ? 'Sạc ~' + chargeCount + ' ĐT/iPad (20W)' : 'Cần thêm gió');
+        }
+
+        // 4 Safety Zones Indicator & Storm Alert
+        document.getElementById('zoneNeedle').style.left = ((STATE.windSpeed / 35) * 100) + '%';
+        for (let z = 1; z <= 4; z++) {
+          document.getElementById('zbox_' + z).classList.toggle('active', t.zone === z);
+        }
+
+        const alertEl = document.getElementById('stormAlert');
+        if (STATE.windSpeed >= 25) {
+          alertEl.classList.add('show');
+          document.getElementById('stormAlertTitle').textContent = STATE.poleTilted
+            ? '✅ TRỤ THÉP ĐÃ HẠ KHỚP GẬP AN TOÀN TRƯỚC BÃO CẤP 12!'
+            : '⚠️ ĐẠT GIỚI HẠN CHỊU BÃO CẤP 12 (IEC 61400-1 — ĐẾN 35 m/s)';
+          document.getElementById('btnAlertTilt').textContent = STATE.poleTilted ? '⬆️ Dựng lại trụ thép' : '⬇️ Hạ trụ khớp gập ngay (15 phút)';
+        } else {
+          alertEl.classList.remove('show');
+        }
+      }
+
+      // GLOBAL INTERACTION HANDLERS
+      window.selectModel = function (key) {
+        STATE.modelKey = key;
+        ['AWM750', 'AWM1500', 'CUSTOM'].forEach(k => {
+          const mapId = { AWM750: 'tab_750', AWM1500: 'tab_1500', CUSTOM: 'tab_custom' }[k];
+          document.getElementById(mapId).classList.toggle('active', k === key);
+        });
+        document.getElementById('customSimPanel').classList.toggle('show', key === 'CUSTOM');
+        targetScale3D = key === 'CUSTOM' ? (parseFloat(document.getElementById('slCustD').value) / 1.5) : MODELS[key].scale3D;
+        updateAll();
+      };
+
+      window.onWindSlider = function () {
+        STATE.windSpeed = parseFloat(document.getElementById('sliderWind').value) || 0;
+        document.getElementById('valWind').textContent = STATE.windSpeed.toFixed(1);
+        document.getElementById('valWindKmh').textContent = (STATE.windSpeed * 3.6).toFixed(1);
+        if (STATE.windSpeed > ANALYTICS.maxWind) { ANALYTICS.maxWind = STATE.windSpeed; saveAnalytics(); }
+        updateAll();
+      };
+      window.setWindQuick = function (v) { document.getElementById('sliderWind').value = v; window.onWindSlider(); };
+
+      window.onCustomChange = function () {
+        const d = parseFloat(document.getElementById('slCustD').value) || 1.2;
+        const cp = parseFloat(document.getElementById('slCustCp').value) || 0.28;
+        const ang = parseInt(document.getElementById('slCustAngle').value, 10) || 60;
+        document.getElementById('lblCustD').textContent = d.toFixed(2) + ' m';
+        document.getElementById('lblCustCp').textContent = cp.toFixed(2);
+        document.getElementById('lblCustAngle').textContent = ang + '°';
+        if (ang !== STATE.bladeAngle) { STATE.bladeAngle = ang; rebuildBlades3D(); }
+        if (STATE.modelKey === 'CUSTOM') targetScale3D = Math.max(0.45, Math.min(1.25, d / 1.5));
+        updateAll();
+      };
+      window.setNose = function (k) {
+        STATE.noseType = k;
+        ['standard', 'aero', 'blunt'].forEach(n => document.getElementById('cn_' + n).classList.toggle('active', n === k));
+        document.getElementById('lblCustNose').textContent = NOSE_FACTORS[k].label;
+        rebuildNose3D(); updateAll();
+      };
+      window.resetCustomParams = function () {
+        document.getElementById('slCustD').value = 1.2;
+        document.getElementById('slCustCp').value = 0.28;
+        document.getElementById('slCustAngle').value = 60;
+        window.setNose('standard'); window.onCustomChange();
+      };
+
+      window.setBladeColor = function (hex, name) {
+        STATE.bladeColor = hex; STATE.bladeColorName = name;
+        if (bladeMat) bladeMat.color.set(hex);
+        document.getElementById('customBladeColor').value = hex;
+        document.getElementById('archColorBadge').textContent = name;
+        document.querySelectorAll('.color-sync').forEach(b => b.classList.toggle('active', (b.dataset.hex || '').toLowerCase() === hex.toLowerCase()));
+        drawArchPreview();
+      };
+
+      window.togglePoleTilt = function () {
+        STATE.poleTilted = !STATE.poleTilted;
+        ANALYTICS.tiltTested = true; saveAnalytics();
+        const btn = document.getElementById('btnTiltPole');
+        btn.textContent = STATE.poleTilted ? '⬆️ Dựng lại trụ thép' : '⬇️ Thử hạ trụ khớp gập (15p)';
+        btn.classList.toggle('active', STATE.poleTilted);
+        if (STATE.poleTilted) { targetTheta = 0.25; targetPhi = 1.32; setZoomTarget(4.2); }
+        updateAll();
+      };
+
+      window.onZoomSlider = function () { setZoomTarget(parseFloat(document.getElementById('sliderZoom').value) || 3.3); };
+      window.onOpacitySlider = function () {
+        const pct = parseInt(document.getElementById('sliderOpacity').value, 10) || 100;
+        STATE.bladeOpacity = pct / 100;
+        document.getElementById('valOpacity').textContent = pct + '%';
+        if (bladeMat) {
+          bladeMat.opacity = STATE.bladeOpacity;
+          bladeMat.transparent = STATE.bladeOpacity < 0.99;
+          bladeMat.depthWrite = STATE.bladeOpacity > 0.75;
+          bladeMat.needsUpdate = true;
+        }
+      };
+      window.flyInsideChannel = function () {
+        if (STATE.poleTilted) window.togglePoleTilt();
+        targetTheta = 0.42; targetPhi = 1.36; setZoomTarget(1.65);
+        document.getElementById('sliderOpacity').value = 45; window.onOpacitySlider();
+      };
+      window.resetCameraOverview = function () {
+        targetTheta = 0.58; targetPhi = 1.28; setZoomTarget(3.3);
+        document.getElementById('sliderOpacity').value = 100; window.onOpacitySlider();
+      };
+      window.toggle3DDragLock = function () {
+        STATE.drag3DEnabled = !STATE.drag3DEnabled;
+        document.getElementById('btnTouchDrag').textContent = STATE.drag3DEnabled ? '🔓 Xoay 3D' : '🔒 Khóa 3D';
+        document.getElementById('wrap3D').classList.toggle('drag-active', STATE.drag3DEnabled);
+      };
+      window.togglePause = function () {
+        STATE.paused = !STATE.paused;
+        document.getElementById('btnPause').textContent = STATE.paused ? '▶ Chạy' : '⏸ Dừng';
+      };
+
+      window.onRegionChange = function () {
+        STATE.region = document.getElementById('selRegion').value;
+        const reg = REGIONS[STATE.region];
+        document.getElementById('regionWindBadge').textContent = reg.vMean.toFixed(1).replace('.', ',') + ' m/s';
+        document.getElementById('regionAdvice').textContent = reg.note;
+        drawHybrid24Chart();
+      };
+      window.loadRegionToSim = function () {
+        window.setWindQuick(REGIONS[STATE.region].vMean);
+        document.getElementById('simulator-hub').scrollIntoView({ behavior: 'smooth' });
+      };
+      window.setArchBackdrop = function (bg) {
+        STATE.archBg = bg;
+        ['bungalow', 'farm', 'villa'].forEach(k => document.getElementById('bg_' + k).classList.toggle('active', k === bg));
+        drawArchPreview();
+      };
+      window.drawArchPreview = drawArchPreview;
+
+      window.updateDualValue = function () {
+        const extraNights = parseInt(document.getElementById('sliderExtraBookings').value, 10) || 0;
+        document.getElementById('valExtraBookings').textContent = extraNights;
+        const invest = 90; // 90 triệu VNĐ (trung bình 75-110 triệu)
+        const elecSaveYr = 4.8; // ~4.8 tr VNĐ/năm thực tế
+        const brandingRevYr = extraNights * 1.2 * 12 * 0.65; // Biên lợi nhuận 65%
+        document.getElementById('roiElecOnly').textContent = '~' + (invest / elecSaveYr).toFixed(1).replace('.', ',');
+        document.getElementById('roiCombined').textContent = '~' + (invest / (elecSaveYr + brandingRevYr)).toFixed(1).replace('.', ',');
+      };
+
+      window.set2DTab = function (t) {
+        STATE.tab2D = t;
+        document.getElementById('tab2d_loupe').classList.toggle('active', t === 'loupe');
+        document.getElementById('tab2d_front').classList.toggle('active', t === 'front');
+      };
+      window.selectStep = function (n) {
+        STATE.step = n;
+        document.getElementById('stepBadge').textContent = n + '/4';
+        document.getElementById('stepTitle').textContent = STEPS[n].title;
+        document.getElementById('stepText').textContent = STEPS[n].text;
+      };
+      window.nextStep = function () { window.selectStep(STATE.step >= 4 ? 1 : STATE.step + 1); };
+      window.prevStep = function () { window.selectStep(STATE.step <= 1 ? 4 : STATE.step - 1); };
+
+      window.renderGlossary = function () {
+        const q = (document.getElementById('glossarySearch').value || '').toLowerCase().trim();
+        const list = GLOSSARY.filter(g => !q || g.t.toLowerCase().includes(q) || g.d.toLowerCase().includes(q));
+        document.getElementById('glossaryGrid').innerHTML = list.map(g =>
+          '<div class="glossary-item"><div class="mono text-xs" style="color:var(--emerald);font-weight:700;">' + g.t + '</div><p class="text-xs muted mt-2">' + g.d + '</p></div>'
+        ).join('');
+      };
+
+      window.setRating = function (r) {
+        STATE.rating = r;
+        document.querySelectorAll('#starGroup .star-btn').forEach((b, i) => b.classList.toggle('lit', i < r));
+        document.getElementById('ratingText').textContent = r + ' / 5 sao';
+      };
+      window.submitTestForm = function () {
+        ANALYTICS.feedbacks.push({ rating: STATE.rating }); saveAnalytics();
+        document.getElementById('testConfirm').textContent = '✓ Đã lưu đánh giá (' + STATE.rating + '/5 sao)!';
+        document.getElementById('testNote').value = '';
+      };
+      window.resetAnalyticsZero = function () {
+        ANALYTICS = { maxWind: STATE.windSpeed, audioTested: false, tiltTested: false, feedbacks: [] };
+        saveAnalytics();
+      };
+
+      window.openDTDrawer = function () { document.getElementById('drawerBackdrop').classList.add('open'); document.getElementById('dtDrawer').classList.add('open'); };
+      window.closeDTDrawer = function () { document.getElementById('drawerBackdrop').classList.remove('open'); document.getElementById('dtDrawer').classList.remove('open'); };
+      window.toggleTheme = function () {
+        const dark = document.documentElement.classList.toggle('dark');
+        document.getElementById('themeText').textContent = dark ? '☀️ Sáng' : '🌙 Tối';
+        drawHybrid24Chart();
+      };
+      window.toggleWindFx = function () {
+        STATE.windFxOn = !STATE.windFxOn;
+        document.body.classList.toggle('wind-fx-off', !STATE.windFxOn);
+        document.getElementById('btnWindFx').textContent = STATE.windFxOn ? '🍃 Gió & Lá' : '🍃 Tắt Gió';
+      };
+      window.toggleMobileMenu = function () { document.getElementById('mobileNav').classList.toggle('open'); };
+
+      // SCROLL REVEAL OBSERVER
+      function initRevealObserver() {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('revealed'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      }
+
+      // MAIN 60FPS ANIMATION LOOP
+      let lastFrame = performance.now();
+      function mainLoop(now) {
+        requestAnimationFrame(mainLoop);
+        const dt = Math.min(0.05, (now - lastFrame) / 1000);
+        lastFrame = now;
+
+        if (!STATE.paused) {
+          const omega = ((STATE.telemetry.rpm || 0) * 2 * Math.PI) / 60;
+          STATE.rotorAngle -= omega * dt;
+          STATE.flowClock += Math.max(0.3, STATE.windSpeed * 0.22) * dt;
+        }
+
+        updateThreeJS(dt);
+        render2DCanvas();
+        drawAudioVisual();
+        renderWindAndLeaves(dt, now);
+      }
+
+      window.addEventListener('load', function () {
+        loadAnalytics(); saveAnalytics();
+        resizeWindCanvas();
+        initThreeJS();
+        initRevealObserver();
+        window.selectStep(1);
+        window.renderGlossary();
+        window.onRegionChange();
+        window.updateDualValue();
+        drawArchPreview();
+        updateAll();
+
+        window.addEventListener('resize', () => {
+          resizeWindCanvas();
+          drawHybrid24Chart();
+          drawArchPreview();
+        });
+        requestAnimationFrame(mainLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
